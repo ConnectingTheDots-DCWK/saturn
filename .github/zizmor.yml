@@ -8,3 +8,9 @@ rules:
         "github/*": ref-pin
         "ConnectingTheDots-DCWK/*": ref-pin
         "*": hash-pin
+  # claude.yml answers @claude mentions in issue comments, so it needs issue_comment.
+  # claude-code-action refuses actors without write access; the job checks out the
+  # default branch, never PR code, and holds read-only permissions.
+  dangerous-triggers:
+    ignore:
+      - claude.yml:4
