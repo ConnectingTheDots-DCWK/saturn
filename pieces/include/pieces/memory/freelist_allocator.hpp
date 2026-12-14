@@ -63,14 +63,15 @@ class FreeListAllocator final : public NonCopyable<FreeListAllocator<Policy, Coa
      * Each block (free or allocated) begins with this header.
      * Free blocks are linked together via the next pointer.
      */
-    struct BlockHeader
+    struct alignas(std::max_align_t) BlockHeader
     {
         size_t size;       // Total block size including this header
         BlockHeader* next; // Next free block in the free list (nullptr if allocated/last)
         bool isFree;       // true if block is free, false if allocated
 
         // User data follows immediately after header, aligned to max_align_t
-        alignas(std::max_align_t) Byte userData[];
+        // (sizeof(BlockHeader) is a multiple of alignof(std::max_align_t)).
+        Byte* userData() noexcept { return reinterpret_cast<Byte*>(this) + sizeof(BlockHeader); }
     };
 
     static constexpr size_t SIZEOF_HEADER = sizeof(BlockHeader);
@@ -355,7 +356,7 @@ void* FreeListAllocator<Policy, CoalescePolicy>::allocateInternal(size_t _sizeIn
                 unlinkFromFreeList(prev, current);
                 current->isFree = false;
                 m_usedInBytes += alignedSize;
-                return current->userData;
+                return current->userData();
             }
             prev = current;
             current = current->next;
@@ -383,7 +384,7 @@ void* FreeListAllocator<Policy, CoalescePolicy>::allocateInternal(size_t _sizeIn
             unlinkFromFreeList(bestFitPrev, bestFit);
             bestFit->isFree = false;
             m_usedInBytes += alignedSize;
-            return bestFit->userData;
+            return bestFit->userData();
         }
     }
     else if constexpr (Policy == FreeListAllocatorPolicy::worst_fit)
@@ -408,7 +409,7 @@ void* FreeListAllocator<Policy, CoalescePolicy>::allocateInternal(size_t _sizeIn
             unlinkFromFreeList(bestFitPrev, bestFit);
             bestFit->isFree = false;
             m_usedInBytes += alignedSize;
-            return bestFit->userData;
+            return bestFit->userData();
         }
     }
 
@@ -471,7 +472,7 @@ void FreeListAllocator<Policy, CoalescePolicy>::deallocate(void* _ptr, size_t _s
 
     // Get block header (userData is at offset within BlockHeader)
     Byte* bytePtr = reinterpret_cast<Byte*>(_ptr);
-    BlockHeader* block = reinterpret_cast<BlockHeader*>(bytePtr - offsetof(BlockHeader, userData));
+    BlockHeader* block = reinterpret_cast<BlockHeader*>(bytePtr - SIZEOF_HEADER);
 
     if (block->isFree) return; // Double-free protection
 
@@ -657,7 +658,7 @@ bool FreeListAllocator<Policy, CoalescePolicy>::owns(void* _ptr) const noexcept
 
     // Verify this points to userData of a valid allocated block
     Byte* bytePtr = reinterpret_cast<Byte*>(_ptr);
-    BlockHeader* header = reinterpret_cast<BlockHeader*>(bytePtr - offsetof(BlockHeader, userData));
+    BlockHeader* header = reinterpret_cast<BlockHeader*>(bytePtr - SIZEOF_HEADER);
 
     return !header->isFree;
 }

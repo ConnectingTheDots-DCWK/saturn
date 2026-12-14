@@ -124,7 +124,6 @@ class EntityRegistry final
         new (rowPtr) EntityMeta{meta};
 
         // Construct each component with its args via tuple unpacking
-        size_t idx = 0;
         (
             [&]<typename T, typename ArgTuple>(ArgTuple&& argTuple)
             {

@@ -110,7 +110,6 @@ class Archetype final
     {
         const auto& srcOffsets = m_componentOffsets;
         const auto& destOffsets = _dest.m_componentOffsets;
-        const size_t destStride = _dest.stride();
 
         // Compute shared components (present in both archetypes)
         std::vector<std::tuple<ComponentID, size_t, size_t, size_t>> sharedComponents;
@@ -127,7 +126,7 @@ class Archetype final
         // Use moveAllTo with transform function
         return m_storage.moveAllTo(
             _dest.m_storage,
-            [&](EntityID eid, Byte* srcRow, Byte* destRow)
+            [&](EntityID, Byte* srcRow, Byte* destRow)
             {
                 // Copy EntityMeta first (always at offset 0)
                 std::memcpy(destRow, srcRow, sizeof(EntityMeta));

@@ -59,22 +59,6 @@ uint16_t getDeviceScore(const VkPhysicalDevice& _physicalDevice)
         score += 1000;
     }
 
-    VkPhysicalDeviceMemoryProperties memoryProperties;
-    vkGetPhysicalDeviceMemoryProperties(_physicalDevice, &memoryProperties);
-
-    uint32_t heapCount = memoryProperties.memoryHeapCount;
-    uint64_t totalDeviceMemory = 0;
-
-    for (uint32_t j = 0; j < heapCount; ++j)
-    {
-        if (memoryProperties.memoryHeaps[j].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT)
-        {
-            totalDeviceMemory += memoryProperties.memoryHeaps[j].size;
-        }
-    }
-
-    totalDeviceMemory /= 1024 * 1024;
-
     return score;
 }
 
@@ -312,6 +296,7 @@ void createDevice(Device& _device, const Instance& _instance, const Surface& _su
     const VkDeviceCreateInfo deviceCreateInfo = {
         .sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
         .pNext = nullptr,
+        .flags = 0,
         .queueCreateInfoCount = static_cast<uint32_t>(queueCreateInfos.size()),
         .pQueueCreateInfos = queueCreateInfos.data(),
         .enabledLayerCount = static_cast<uint32_t>(_device.availableLayers.size()),

@@ -215,14 +215,10 @@
 #define SATURN_STRINGIFY(x) SATURN_STRINGIFY_HELPER(x)
 
 // Cache line size definition (assumed 64 bytes for most modern architectures, used to prevent
-// false sharing in multithreaded code)
-
-#if defined(__cpp_lib_hardware_interference_size)
-static constexpr std::size_t k_cacheLine = std::hardware_destructive_interference_size;
-#else
-// fallback - define SATURN_CACHE_LINE_SIZE elsewhere or pick 64
+// false sharing in multithreaded code). Deliberately a fixed constant rather than
+// std::hardware_destructive_interference_size: that value varies with compiler version and
+// -mtune/-mcpu, which would make the layout of public types ABI-unstable.
 static constexpr std::size_t k_cacheLine = 64;
-#endif
 
 #define SATURN_CACHE_LINE_SIZE k_cacheLine
 

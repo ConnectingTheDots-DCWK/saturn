@@ -2,8 +2,6 @@
 
 #include <GLFW/glfw3.h>
 
-#pragma comment(lib, "ole32.lib")
-
 namespace saturn
 {
 namespace platform

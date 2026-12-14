@@ -42,7 +42,7 @@ static std::unique_ptr<EntityRegistry> g_entityRegistry = nullptr;
 class ECSBenchmark : public benchmark::Fixture
 {
    public:
-    void SetUp(const ::benchmark::State& state) override
+    void SetUp(const ::benchmark::State&) override
     {
         if (!g_componentRegistry)
         {
@@ -232,7 +232,7 @@ BENCHMARK_DEFINE_F(ECSBenchmark, ViewSetIteration_SingleComponent)(benchmark::St
         if (view)
         {
             view->forEach(
-                [](EntityMeta meta, Position& pos)
+                [](EntityMeta, Position& pos)
                 {
                     pos.x += 1.0f; // Simulate work
                     benchmark::DoNotOptimize(pos);
@@ -260,7 +260,7 @@ BENCHMARK_DEFINE_F(ECSBenchmark, ViewSetIteration_MultipleComponents)(benchmark:
         if (view)
         {
             view->forEach(
-                [](EntityMeta meta, Position& pos, Velocity& vel)
+                [](EntityMeta, Position& pos, Velocity& vel)
                 {
                     pos.x += vel.dx; // Simulate work
                     pos.y += vel.dy;
@@ -332,7 +332,7 @@ BENCHMARK_DEFINE_F(ECSBenchmark, ViewSubsetIteration_SingleComponent)(benchmark:
         if (view)
         {
             view->forEach(
-                [](EntityMeta meta, Position& pos)
+                [](EntityMeta, Position& pos)
                 {
                     pos.x += 1.0f; // Simulate work
                     benchmark::DoNotOptimize(pos);
@@ -356,7 +356,7 @@ BENCHMARK_DEFINE_F(ECSBenchmark, ViewSubsetIteration_MultipleComponents)(benchma
         if (view)
         {
             view->forEach(
-                [](EntityMeta meta, Position& pos, Velocity& vel)
+                [](EntityMeta, Position& pos, Velocity& vel)
                 {
                     pos.x += vel.dx; // Simulate work
                     pos.y += vel.dy;
@@ -448,7 +448,7 @@ BENCHMARK_DEFINE_F(ECSBenchmark, MixedOperations)(benchmark::State& state)
                 if (view)
                 {
                     view->forEach(
-                        [](EntityMeta meta, Position& pos)
+                        [](EntityMeta, Position& pos)
                         {
                             pos.x += 0.1f;
                             benchmark::DoNotOptimize(pos);

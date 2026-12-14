@@ -77,6 +77,7 @@ void createSurface(Surface& _surface, const Instance& _instance, void* _nativeWi
     const VkWin32SurfaceCreateInfoKHR surfaceCreateInfo = {
         .sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR,
         .pNext = nullptr,
+        .flags = 0,
         .hinstance = GetModuleHandle(nullptr),
         .hwnd = glfwGetWin32Window(static_cast<GLFWwindow*>(_nativeWindowHandle)),
     };
@@ -92,6 +93,7 @@ void createSurface(Surface& _surface, const Instance& _instance, void* _nativeWi
     const VkXlibSurfaceCreateInfoKHR surfaceCreateInfo = {
         .sType = VK_STRUCTURE_TYPE_XLIB_SURFACE_CREATE_INFO_KHR,
         .pNext = nullptr,
+        .flags = 0,
         .dpy = glfwGetX11Display(),
         .window =
             static_cast<Window>(glfwGetX11Window(static_cast<GLFWwindow*>(_nativeWindowHandle))),

@@ -54,7 +54,7 @@ class SATURN_API InputSystem final : public core::EngineSystem
 
    public:
     pieces::RefResult<System, std::string> initialize() override;
-    void shutdown();
+    void shutdown() override;
 
     pieces::Result<InputContext*, std::string> registerWindow(window::Window* _window);
     void unregisterWindow(window::Window* _window);

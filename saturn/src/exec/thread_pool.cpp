@@ -97,9 +97,9 @@ class ThreadWorker final
                           WorkerSharingMode _sharingMode = worker_sharing_presets::shared)
         : m_pool(_pool),
           m_idx(_idx),
+          m_tid(0),
           m_debugName(_debugName),
-          m_sharingMode(_sharingMode),
-          m_tid(0) {};
+          m_sharingMode(_sharingMode) {};
 
     void operator()()
     {

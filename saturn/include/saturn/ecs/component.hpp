@@ -61,7 +61,7 @@ struct hash<pieces::BitSet>
         constexpr uint64_t FNV_OFFSET_BASIS = 14695981039346656037ULL;
         constexpr uint64_t FNV_PRIME = 1099511628211ULL;
 
-        uint64_t hash = FNV_OFFSET_BASIS;
+        uint64_t result = FNV_OFFSET_BASIS;
 
         const auto* words = _bitset.data();
         const size_t wordCount = _bitset.wordCount();
@@ -70,12 +70,12 @@ struct hash<pieces::BitSet>
         {
             if (words[i] != 0)
             {
-                hash ^= words[i];
-                hash *= FNV_PRIME;
+                result ^= words[i];
+                result *= FNV_PRIME;
             }
         }
 
-        return static_cast<size_t>(hash);
+        return static_cast<size_t>(result);
     }
 };
 

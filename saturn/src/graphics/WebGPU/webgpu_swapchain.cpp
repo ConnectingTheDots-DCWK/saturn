@@ -8,7 +8,7 @@ namespace webgpu
 {
 
 void configureSwapchain(WGPUAdapter _adapter, WGPUDevice _device, WGPUSurface _surface,
-                        GLFWwindow* _glfwHandle, glm::uvec2 _framebufferExtent)
+                        [[maybe_unused]] GLFWwindow* _glfwHandle, glm::uvec2 _framebufferExtent)
 {
     WGPUSurfaceCapabilities surfaceCapabilities;
 

@@ -223,7 +223,7 @@ void InputContext::unregisterActions(const std::vector<std::string>&& _names)
     }
 }
 
-bool InputContext::isActionTriggered(const std::string& _name, bool _onlyCurrPoll)
+bool InputContext::isActionTriggered(const std::string& _name, [[maybe_unused]] bool _onlyCurrPoll)
 {
     auto& actions = m_impl->actions;
     auto& triggeredActionsCache = m_impl->triggeredActionsCache;

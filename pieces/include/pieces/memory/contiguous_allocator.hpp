@@ -93,7 +93,7 @@ class ContiguousAllocatorBase final : public NonCopyable<ContiguousAllocatorBase
         _other.m_size = 0;
     }
 
-    [[nodiscard]] ContiguousAllocatorBase& operator=(ContiguousAllocatorBase&& _other) noexcept
+    ContiguousAllocatorBase& operator=(ContiguousAllocatorBase&& _other) noexcept
     {
         if (this == &_other) return *this;
 

@@ -7,23 +7,31 @@ namespace platform
 namespace posix
 {
 
-std::optional<bool> POSIXSystemUI::showQuestionDialog(const std::string& _title,
-                                                      const std::string& _message,
-                                                      bool _allowCancel) const
+std::optional<bool> POSIXSystemUI::showQuestionDialog([[maybe_unused]] const std::string& _title,
+                                                      [[maybe_unused]] const std::string& _message,
+                                                      [[maybe_unused]] bool _allowCancel) const
 {
     return std::nullopt;
 }
 
-void POSIXSystemUI::showInfoDialog(const std::string& _title, const std::string& _message) const {}
-
-void POSIXSystemUI::showWarningDialog(const std::string& _title, const std::string& _message) const
+void POSIXSystemUI::showInfoDialog([[maybe_unused]] const std::string& _title,
+                                   [[maybe_unused]] const std::string& _message) const
 {
 }
 
-void POSIXSystemUI::showErrorDialog(const std::string& _title, const std::string& _message) const {}
+void POSIXSystemUI::showWarningDialog([[maybe_unused]] const std::string& _title,
+                                      [[maybe_unused]] const std::string& _message) const
+{
+}
 
-void POSIXSystemUI::showSoftwareKeyboard(const std::string& _text, uint32_t _selectionStart,
-                                         uint32_t _selectionEnd) const
+void POSIXSystemUI::showErrorDialog([[maybe_unused]] const std::string& _title,
+                                    [[maybe_unused]] const std::string& _message) const
+{
+}
+
+void POSIXSystemUI::showSoftwareKeyboard([[maybe_unused]] const std::string& _text,
+                                         [[maybe_unused]] uint32_t _selectionStart,
+                                         [[maybe_unused]] uint32_t _selectionEnd) const
 {
 }
 

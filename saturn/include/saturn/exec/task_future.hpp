@@ -322,8 +322,8 @@ class SharedState
         m_cv.wait(lock,
                   [this]
                   {
-                      auto status = m_status.load(std::memory_order_acquire);
-                      return status != FutureStatus::pending && status != FutureStatus::executing;
+                      auto current = m_status.load(std::memory_order_acquire);
+                      return current != FutureStatus::pending && current != FutureStatus::executing;
                   });
     }
 
@@ -354,9 +354,9 @@ class SharedState
         return m_cv.wait_for(lock, remaining,
                              [this]
                              {
-                                 auto status = m_status.load(std::memory_order_acquire);
-                                 return status != FutureStatus::pending &&
-                                        status != FutureStatus::executing;
+                                 auto current = m_status.load(std::memory_order_acquire);
+                                 return current != FutureStatus::pending &&
+                                        current != FutureStatus::executing;
                              });
     }
 
@@ -382,9 +382,9 @@ class SharedState
         return m_cv.wait_until(lock, _deadline,
                                [this]
                                {
-                                   auto status = m_status.load(std::memory_order_acquire);
-                                   return status != FutureStatus::pending &&
-                                          status != FutureStatus::executing;
+                                   auto current = m_status.load(std::memory_order_acquire);
+                                   return current != FutureStatus::pending &&
+                                          current != FutureStatus::executing;
                                });
     }
 

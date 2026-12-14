@@ -30,7 +30,7 @@ pieces::RefResult<RenderContext, std::string> VulkanRenderContext::initialize(
     auto window = getWindowInternal();
     auto& settings = getSettings();
 
-    m_frameData.resize(getSettings().backbufferCount);
+    m_frameData.resize(settings.backbufferCount);
 
     createSurface(m_surface, *m_instance, window->getNativeHandle());
 
@@ -46,8 +46,7 @@ pieces::RefResult<RenderContext, std::string> VulkanRenderContext::initialize(
 
 #if defined(SATURN_PLATFORM_DESKTOP) || defined(SATURN_PLATFORM_WEB)
 
-    window->registerWindowResizeCallback([this](int height, int width)
-                                         { m_framebufferResized = true; });
+    window->registerWindowResizeCallback([this](int, int) { m_framebufferResized = true; });
 
 #elif defined(SATURN_PLATFORM_ANDROID)
 

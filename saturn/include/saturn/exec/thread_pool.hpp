@@ -143,8 +143,6 @@ class SATURN_API ThreadPool
     std::optional<TaskFuture<std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>>>
     enqueueToGlobal(F&& f, Args&&... args)
     {
-        using Ret = std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>;
-
         auto [wrapper, future] = makeTaskPair(std::forward<F>(f), std::forward<Args>(args)...);
 
         if (!assignTaskToGlobal(std::move(wrapper))) return std::nullopt;
@@ -169,8 +167,6 @@ class SATURN_API ThreadPool
     std::optional<TaskFuture<std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>>>
     enqueueToWorker(F&& _f, Args&&... _args)
     {
-        using Ret = std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>;
-
         auto [wrapper, future] = makeTaskPair(std::forward<F>(_f), std::forward<Args>(_args)...);
 
         if (!assignTaskToWorker(std::move(wrapper))) return std::nullopt;
@@ -195,8 +191,6 @@ class SATURN_API ThreadPool
     std::optional<TaskFuture<std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>>>
     enqueueToWorkerById(uint32_t _id, F&& _f, Args&&... _args)
     {
-        using Ret = std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>;
-
         auto [wrapper, future] = makeTaskPair(std::forward<F>(_f), std::forward<Args>(_args)...);
 
         if (!assignTaskToWorkerById(_id, std::move(wrapper))) return std::nullopt;
@@ -221,8 +215,6 @@ class SATURN_API ThreadPool
     std::optional<TaskFuture<std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>>>
     enqueueToWorkerByDebugName(const std::string& _debugName, F&& _f, Args&&... _args)
     {
-        using Ret = std::invoke_result_t<std::decay_t<F>, std::decay_t<Args>...>;
-
         auto [wrapper, future] = makeTaskPair(std::forward<F>(_f), std::forward<Args>(_args)...);
 
         if (!assignTaskToWorkerByDebugName(_debugName, std::move(wrapper))) return std::nullopt;

@@ -242,9 +242,6 @@ const glm::vec2 MouseInputSource::getAveragedWheelDeltas() const
 {
     if (m_mouseScrollWheelSamples.empty()) return {0.0, 0.0};
 
-    double xSum = 0.0;
-    double ySum = 0.0;
-
     glm::vec2 sum(0.f);
 
     for (size_t i = 0; i < m_mouseScrollWheelSamples.size(); ++i)

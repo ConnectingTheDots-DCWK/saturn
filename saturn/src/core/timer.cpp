@@ -74,12 +74,16 @@ double Timer::Impl::getCurrentTime()
 
 std::string Timer::Impl::getCurrentDate()
 {
+#if defined(_MSC_VER)
 #pragma warning(disable : 4996)
+#endif
     std::time_t now = std::time(nullptr);
     char buf[64];
     std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
     return std::string(buf);
+#if defined(_MSC_VER)
 #pragma warning(default : 4996)
+#endif
 }
 
 double Timer::Impl::getDeltaTime()

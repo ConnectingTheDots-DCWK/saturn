@@ -30,9 +30,9 @@ struct Action
 
     Action() : name(""), description(""), trigger([](const InputContext*) { return false; }) {};
 
-    Action(const std::string& name, const std::string& description,
-           std::function<bool(InputContext*)> trigger)
-        : name(name), description(description), trigger(trigger) {};
+    Action(const std::string& _name, const std::string& _description,
+           std::function<bool(InputContext*)> _trigger)
+        : name(_name), description(_description), trigger(_trigger) {};
 };
 
 } // namespace input

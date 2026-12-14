@@ -11,7 +11,8 @@ namespace saturn
 namespace input
 {
 
-std::unique_ptr<UnifiedTextInputSource> UnifiedTextInputSource::create(window::Window* _window)
+std::unique_ptr<UnifiedTextInputSource> UnifiedTextInputSource::create(
+    [[maybe_unused]] window::Window* _window)
 {
 #if defined(_WIN32)
     return std::make_unique<platform::win32::Win32UnifiedTextInputSource>(_window);

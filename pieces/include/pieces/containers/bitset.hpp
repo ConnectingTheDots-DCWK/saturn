@@ -63,7 +63,7 @@ class BitSet final
         }
     }
 
-    [[nodiscard]] inline BitSet& operator=(const BitSet& _other)
+    inline BitSet& operator=(const BitSet& _other)
     {
         if (this == &_other) return *this;
 
@@ -85,15 +85,15 @@ class BitSet final
     }
 
     inline BitSet(BitSet&& _other) noexcept
-        : m_allocator(std::move(_other.m_allocator)),
-          m_size(_other.m_size),
-          m_wordCount(_other.m_wordCount)
+        : m_size(_other.m_size),
+          m_wordCount(_other.m_wordCount),
+          m_allocator(std::move(_other.m_allocator))
     {
         _other.m_size = 0;
         _other.m_wordCount = 0;
     }
 
-    [[nodiscard]] inline BitSet& operator=(BitSet&& _other) noexcept
+    inline BitSet& operator=(BitSet&& _other) noexcept
     {
         if (this == &_other) return *this;
 
@@ -461,7 +461,7 @@ class BitSet final
      * @param _other The other BitSet to perform the AND operation with.
      * @return BitSet& Reference to this BitSet after the operation.
      */
-    [[nodiscard]] inline BitSet& operator&=(const BitSet& _other)
+    inline BitSet& operator&=(const BitSet& _other)
     {
         if (m_size != _other.m_size)
         {
@@ -482,7 +482,7 @@ class BitSet final
      * @param _other The other BitSet to perform the OR operation with.
      * @return BitSet& Reference to this BitSet after the operation.
      */
-    [[nodiscard]] inline BitSet& operator|=(const BitSet& _other)
+    inline BitSet& operator|=(const BitSet& _other)
     {
         if (m_size != _other.m_size)
         {
@@ -503,7 +503,7 @@ class BitSet final
      * @param _other The other BitSet to perform the XOR operation with.
      * @return BitSet& Reference to this BitSet after the operation.
      */
-    [[nodiscard]] inline BitSet& operator^=(const BitSet& _other)
+    inline BitSet& operator^=(const BitSet& _other)
     {
         if (m_size != _other.m_size)
         {
