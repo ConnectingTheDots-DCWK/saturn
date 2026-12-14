@@ -1,0 +1,7 @@
+# Local issue templates are kept (engine-specific platform/GPU fields), so the
+# org's config.yml does not apply here; this copy carries its contact links.
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/ConnectingTheDots-DCWK/.github/security/policy
+    about: Report privately through a GitHub security advisory, never in a public issue. See the security policy.

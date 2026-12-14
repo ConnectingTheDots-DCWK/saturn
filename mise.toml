@@ -1,0 +1,8 @@
+# Tool pins, the one place each version is written; hooks and CI read this file.
+# `mise trust && mise install` once per clone. The C++ toolchain (CMake, Ninja,
+# compiler, Vulkan SDK, vcpkg) and Flutter (via fvm, editor/.fvmrc) are not
+# pinned here; see CLAUDE.md.
+[tools]
+# Secret scan run by the pre-commit hook and, through security.yml, in CI.
+"aqua:trufflesecurity/trufflehog" = "3.100.1"
+"aqua:pre-commit/pre-commit" = "4.7.0"
