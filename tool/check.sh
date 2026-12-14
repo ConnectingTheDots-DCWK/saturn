@@ -5,7 +5,7 @@
 #   bash tool/check.sh                          # linux-debug
 #   PRESET=clang-sanitizers bash tool/check.sh
 #
-# Needs VCPKG_ROOT (CI sets it from the runner's VCPKG_INSTALLATION_ROOT),
+# Needs VCPKG_ROOT (CI bootstraps vcpkg at the commit pinned in .github/workflows/ci.yml),
 # CMake, Ninja, a C++23 compiler, the Vulkan headers and glslc. Locally a
 # missing VCPKG_ROOT skips with a message; in CI (CI set) it fails.
 set -euo pipefail
