@@ -1,13 +1,12 @@
-# ConfigureTestCoverageGeneration.cmake
-# CMake module for per-target test coverage instrumentation.
+# ConfigureTestCoverageGeneration.cmake CMake module for per-target test
+# coverage instrumentation.
 #
 # Supports GCC (gcov), Clang (llvm-cov/gcov), and MSVC (OpenCppCoverage).
 # Designed for use with GTest-based test executables.
 #
-# Usage:
-#   include(cmake/ConfigureTestCoverageGeneration.cmake)
-#   enable_test_coverage(target_name)
-#   add_coverage_report(report_name TARGETS target1 target2 ...)
+# Usage: include(cmake/ConfigureTestCoverageGeneration.cmake)
+# enable_test_coverage(target_name) add_coverage_report(report_name TARGETS
+# target1 target2 ...)
 
 cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 
@@ -60,7 +59,8 @@ function(_detect_coverage_tools)
     find_program(OPENCPPCOVERAGE_PATH OpenCppCoverage)
     if(OPENCPPCOVERAGE_PATH)
       list(APPEND _tools "OpenCppCoverage")
-      message(STATUS "[Coverage] Found OpenCppCoverage: ${OPENCPPCOVERAGE_PATH}")
+      message(
+        STATUS "[Coverage] Found OpenCppCoverage: ${OPENCPPCOVERAGE_PATH}")
     endif()
   endif()
 
@@ -96,20 +96,21 @@ function(enable_test_coverage target)
 
     message(STATUS "[Coverage] Enabled gcov coverage for target: ${target}")
 
-  # Clang coverage flags (gcov-compatible mode)
+    # Clang coverage flags (gcov-compatible mode)
   elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang")
     # Use gcov-compatible mode for broader tool support
-    target_compile_options(
-      ${target}
-      PRIVATE --coverage -fno-inline -fno-inline-small-functions -O0 -g)
+    target_compile_options(${target} PRIVATE --coverage -fno-inline
+                                             -fno-inline-small-functions -O0 -g)
     target_link_options(${target} PRIVATE --coverage)
 
     set_target_properties(${target} PROPERTIES COVERAGE_ENABLED TRUE)
     set_target_properties(${target} PROPERTIES COVERAGE_TYPE "llvm-gcov")
 
-    message(STATUS "[Coverage] Enabled llvm coverage (gcov mode) for target: ${target}")
+    message(
+      STATUS
+        "[Coverage] Enabled llvm coverage (gcov mode) for target: ${target}")
 
-  # MSVC - no compile-time instrumentation, use OpenCppCoverage at runtime
+    # MSVC - no compile-time instrumentation, use OpenCppCoverage at runtime
   elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
     # MSVC requires debug info for coverage tools
     target_compile_options(${target} PRIVATE /Zi /Od /DEBUG:FULL)
@@ -126,10 +127,16 @@ function(enable_test_coverage target)
       )
     endif()
 
-    message(STATUS "[Coverage] Enabled MSVC coverage (requires OpenCppCoverage) for target: ${target}")
+    message(
+      STATUS
+        "[Coverage] Enabled MSVC coverage (requires OpenCppCoverage) for target: ${target}"
+    )
 
   else()
-    message(WARNING "[Coverage] Unsupported compiler for coverage: ${CMAKE_CXX_COMPILER_ID}")
+    message(
+      WARNING
+        "[Coverage] Unsupported compiler for coverage: ${CMAKE_CXX_COMPILER_ID}"
+    )
   endif()
 endfunction()
 
@@ -140,7 +147,8 @@ function(enable_test_coverage_llvm_source target)
   endif()
 
   if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang")
-    message(WARNING "[Coverage] LLVM source-based coverage only available with Clang")
+    message(
+      WARNING "[Coverage] LLVM source-based coverage only available with Clang")
     enable_test_coverage(${target})
     return()
   endif()
@@ -148,22 +156,20 @@ function(enable_test_coverage_llvm_source target)
   _detect_coverage_tools()
 
   target_compile_options(
-    ${target}
-    PRIVATE -fprofile-instr-generate
-            -fcoverage-mapping
-            -fno-inline
-            -O0
-            -g)
+    ${target} PRIVATE -fprofile-instr-generate -fcoverage-mapping -fno-inline
+                      -O0 -g)
   target_link_options(${target} PRIVATE -fprofile-instr-generate)
 
   set_target_properties(${target} PROPERTIES COVERAGE_ENABLED TRUE)
   set_target_properties(${target} PROPERTIES COVERAGE_TYPE "llvm-source")
 
-  message(STATUS "[Coverage] Enabled LLVM source-based coverage for target: ${target}")
+  message(
+    STATUS "[Coverage] Enabled LLVM source-based coverage for target: ${target}"
+  )
 endfunction()
 
-# Add a coverage report target
-# Usage: add_coverage_report(coverage_report TARGETS test_exe1 test_exe2)
+# Add a coverage report target Usage: add_coverage_report(coverage_report
+# TARGETS test_exe1 test_exe2)
 function(add_coverage_report report_name)
   if(NOT SATURN_ENABLE_COVERAGE)
     return()
@@ -182,7 +188,8 @@ function(add_coverage_report report_name)
   get_target_property(_coverage_type ${_first_target} COVERAGE_TYPE)
 
   if(NOT _coverage_type)
-    message(WARNING "[Coverage] Target ${_first_target} not configured for coverage")
+    message(
+      WARNING "[Coverage] Target ${_first_target} not configured for coverage")
     return()
   endif()
 
@@ -203,7 +210,8 @@ function(add_coverage_report report_name)
   # GCC/Clang gcov-compatible coverage report using lcov
   if(_coverage_type MATCHES "gcov|llvm-gcov")
     if(NOT LCOV_PATH)
-      message(WARNING "[Coverage] lcov not found, cannot create coverage report")
+      message(
+        WARNING "[Coverage] lcov not found, cannot create coverage report")
       return()
     endif()
 
@@ -226,9 +234,9 @@ function(add_coverage_report report_name)
       COMMAND ${LCOV_PATH} --capture --directory ${CMAKE_BINARY_DIR}
               --output-file ${report_name}_test.info
       # Combine traces
-      COMMAND ${LCOV_PATH} --add-tracefile ${report_name}_base.info
-              --add-tracefile ${report_name}_test.info
-              --output-file ${report_name}_total.info
+      COMMAND
+        ${LCOV_PATH} --add-tracefile ${report_name}_base.info --add-tracefile
+        ${report_name}_test.info --output-file ${report_name}_total.info
       # Remove unwanted paths
       COMMAND ${LCOV_PATH} --remove ${report_name}_total.info ${_lcov_excludes}
               --output-file ${report_name}.info
@@ -239,28 +247,32 @@ function(add_coverage_report report_name)
       add_custom_target(
         ${report_name}_html
         COMMENT "Generating HTML coverage report"
-        COMMAND ${GENHTML_PATH} ${report_name}.info
-                --output-directory ${report_name}_html
-                --title "${PROJECT_NAME} Coverage"
-                --legend --show-details
+        COMMAND
+          ${GENHTML_PATH} ${report_name}.info --output-directory
+          ${report_name}_html --title "${PROJECT_NAME} Coverage" --legend
+          --show-details
         WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
         DEPENDS ${report_name})
 
-      message(STATUS "[Coverage] Created target: ${report_name}_html (HTML report)")
+      message(
+        STATUS "[Coverage] Created target: ${report_name}_html (HTML report)")
     endif()
 
     message(STATUS "[Coverage] Created target: ${report_name} (lcov report)")
 
-  # LLVM source-based coverage report
+    # LLVM source-based coverage report
   elseif(_coverage_type STREQUAL "llvm-source")
     if(NOT LLVM_COV_PATH)
-      message(WARNING "[Coverage] llvm-cov not found, cannot create coverage report")
+      message(
+        WARNING "[Coverage] llvm-cov not found, cannot create coverage report")
       return()
     endif()
 
     find_program(LLVM_PROFDATA_PATH llvm-profdata)
     if(NOT LLVM_PROFDATA_PATH)
-      message(WARNING "[Coverage] llvm-profdata not found, cannot create coverage report")
+      message(
+        WARNING
+          "[Coverage] llvm-profdata not found, cannot create coverage report")
       return()
     endif()
 
@@ -275,8 +287,7 @@ function(add_coverage_report report_name)
       COMMENT "Generating LLVM coverage report: ${report_name}"
       # Merge profraw files
       COMMAND ${LLVM_PROFDATA_PATH} merge -sparse
-              ${CMAKE_BINARY_DIR}/default.profraw
-              -o ${report_name}.profdata
+              ${CMAKE_BINARY_DIR}/default.profraw -o ${report_name}.profdata
       # Generate report
       COMMAND ${LLVM_COV_PATH} report ${_target_binaries}
               -instr-profile=${report_name}.profdata
@@ -286,22 +297,26 @@ function(add_coverage_report report_name)
     add_custom_target(
       ${report_name}_html
       COMMENT "Generating LLVM HTML coverage report"
-      COMMAND ${LLVM_COV_PATH} show ${_target_binaries}
-              -instr-profile=${report_name}.profdata
-              -format=html -output-dir=${report_name}_html
+      COMMAND
+        ${LLVM_COV_PATH} show ${_target_binaries}
+        -instr-profile=${report_name}.profdata -format=html
+        -output-dir=${report_name}_html
       WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
       DEPENDS ${report_name})
 
-    message(STATUS "[Coverage] Created target: ${report_name} (llvm-cov report)")
-    message(STATUS "[Coverage] Created target: ${report_name}_html (HTML report)")
+    message(
+      STATUS "[Coverage] Created target: ${report_name} (llvm-cov report)")
+    message(
+      STATUS "[Coverage] Created target: ${report_name}_html (HTML report)")
 
-  # MSVC coverage using OpenCppCoverage
+    # MSVC coverage using OpenCppCoverage
   elseif(_coverage_type STREQUAL "msvc")
     if(NOT OPENCPPCOVERAGE_PATH)
       message(
         WARNING
           "[Coverage] OpenCppCoverage not found. "
-          "Install from: https://github.com/OpenCppCoverage/OpenCppCoverage/releases")
+          "Install from: https://github.com/OpenCppCoverage/OpenCppCoverage/releases"
+      )
       return()
     endif()
 
@@ -323,15 +338,16 @@ function(add_coverage_report report_name)
     add_custom_target(
       ${report_name}
       COMMENT "Generating OpenCppCoverage report: ${report_name}"
-      COMMAND ${OPENCPPCOVERAGE_PATH}
-              ${_occ_sources}
-              ${_occ_excludes}
-              --export_type=cobertura:${report_name}.xml
-              --export_type=html:${report_name}_html
-              -- "$<TARGET_FILE:${_test_target}>"
+      COMMAND
+        ${OPENCPPCOVERAGE_PATH} ${_occ_sources} ${_occ_excludes}
+        --export_type=cobertura:${report_name}.xml
+        --export_type=html:${report_name}_html --
+        "$<TARGET_FILE:${_test_target}>"
       WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 
-    message(STATUS "[Coverage] Created target: ${report_name} (OpenCppCoverage report)")
+    message(
+      STATUS
+        "[Coverage] Created target: ${report_name} (OpenCppCoverage report)")
   endif()
 endfunction()
 
@@ -351,9 +367,8 @@ function(setup_gtest_coverage test_target)
   endif()
 
   # Create report target
-  add_coverage_report(${COVERAGE_REPORT_NAME}
-    TARGETS ${test_target}
-    EXCLUDE ${COVERAGE_EXCLUDE})
+  add_coverage_report(${COVERAGE_REPORT_NAME} TARGETS ${test_target} EXCLUDE
+                      ${COVERAGE_EXCLUDE})
 endfunction()
 
 # Print coverage configuration summary
@@ -372,9 +387,11 @@ function(print_coverage_summary)
   if(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
     message(STATUS "[Coverage] Method: gcov (--coverage)")
   elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang")
-    message(STATUS "[Coverage] Method: llvm-cov (gcov-compatible or source-based)")
+    message(
+      STATUS "[Coverage] Method: llvm-cov (gcov-compatible or source-based)")
   elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-    message(STATUS "[Coverage] Method: OpenCppCoverage (runtime instrumentation)")
+    message(
+      STATUS "[Coverage] Method: OpenCppCoverage (runtime instrumentation)")
   endif()
 
   message(STATUS "[Coverage] ==============================")

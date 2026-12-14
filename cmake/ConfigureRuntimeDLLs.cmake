@@ -3,8 +3,8 @@
 # Usage: configure_runtime_dlls(target_name)
 #
 # On WIN32, adds a post-build step that copies all transitive runtime DLLs
-# ($<TARGET_RUNTIME_DLLS:target>) next to the built executable. No-op on
-# other platforms.
+# ($<TARGET_RUNTIME_DLLS:target>) next to the built executable. No-op on other
+# platforms.
 
 function(configure_runtime_dlls target)
   if(WIN32)

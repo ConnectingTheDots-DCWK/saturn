@@ -1,10 +1,7 @@
 set(TEST_SOURCES
-    "unit/allocators_test.cpp"
-    "unit/bitset_test.cpp"
-    "unit/coroutines_test.cpp"
-    "unit/result_test.cpp"
-    "unit/sparse_set_test.cpp"
-    "unit/spmc_snapshot_buffer_test.cpp")
+    "unit/allocators_test.cpp" "unit/bitset_test.cpp"
+    "unit/coroutines_test.cpp" "unit/result_test.cpp"
+    "unit/sparse_set_test.cpp" "unit/spmc_snapshot_buffer_test.cpp")
 
 add_executable(pieces_tests ${TEST_SOURCES} "main.cpp")
 

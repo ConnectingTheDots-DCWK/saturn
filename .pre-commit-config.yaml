@@ -45,6 +45,15 @@ repos:
         files: ^(saturn|pieces|testbed|tests)/.*\.(c|cc|cpp|cxx|h|hh|hpp|hxx|inl)$
         args: [--style=file, --version=18, --dry-run, --Werror]
 
+  # CMake: check only (rules/lang-cpp.md), default cmake-format style.
+  - repo: https://github.com/cheshirekow/cmake-format-precommit
+    rev: v0.6.10
+    hooks:
+      - id: cmake-format
+        args: [--check]
+        # Flutter-generated runner projects; flutter create owns their bytes.
+        exclude: ^editor/app/(linux|windows)/
+
   # Python tool scripts: check only.
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.14.10
