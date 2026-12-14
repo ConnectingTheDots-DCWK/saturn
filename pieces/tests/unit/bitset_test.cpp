@@ -162,9 +162,9 @@ TEST(BitSetTest, CopyAndMoveSemantics)
 TEST(BitSetTest, ExceptionOnSizeMismatch)
 {
     BitSet a(8), b(9);
-    EXPECT_THROW(a & b, std::invalid_argument);
-    EXPECT_THROW(a | b, std::invalid_argument);
-    EXPECT_THROW(a ^ b, std::invalid_argument);
+    EXPECT_THROW((void)(a & b), std::invalid_argument);
+    EXPECT_THROW((void)(a | b), std::invalid_argument);
+    EXPECT_THROW((void)(a ^ b), std::invalid_argument);
     EXPECT_THROW(a &= b, std::invalid_argument);
     EXPECT_THROW(a |= b, std::invalid_argument);
     EXPECT_THROW(a ^= b, std::invalid_argument);

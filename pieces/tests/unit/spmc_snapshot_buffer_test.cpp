@@ -62,7 +62,7 @@ TEST_F(SPMCSnapshotBufferTest, SingleProducerMultipleConsumers)
     for (int c = 0; c < numConsumers; ++c)
     {
         consumers.emplace_back(
-            [this, &success, c, numItems]()
+            [this, &success, c]()
             {
                 auto snapshot = m_buffer.getSnapshot();
 
@@ -207,7 +207,8 @@ TEST_F(SPMCSnapshotBufferTest, InterleavedWriteAndPublish)
     std::thread reader(
         [&]()
         {
-            while (!done.load())
+            // do-while: the writer may finish before this thread is scheduled; still read once.
+            do
             {
                 auto snapshot = m_buffer.getSnapshot();
                 readCount++;
@@ -220,7 +221,7 @@ TEST_F(SPMCSnapshotBufferTest, InterleavedWriteAndPublish)
                         EXPECT_GE((*snapshot)[i], (*snapshot)[i - 1]);
                     }
                 }
-            }
+            } while (!done.load());
         });
 
     writer.join();
@@ -372,7 +373,7 @@ TEST_F(SPMCSnapshotBufferTest, RegistryMultipleThreads)
     for (int t = 0; t < num_threads; ++t)
     {
         threads.emplace_back(
-            [&registry, t, items_per_thread]()
+            [&registry, t]()
             {
                 auto buffer = std::make_shared<SPMCSnapshotBuffer<int>>();
                 registry.registerBuffer(buffer);

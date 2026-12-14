@@ -104,8 +104,8 @@ TEST_F(ECSTest, RemoveComponent)
 
 TEST_F(ECSTest, DifferentArchetypesForDifferentSignatures)
 {
-    auto eid1 = m_entityRegistry->createEntity<Position>();
-    auto eid2 = m_entityRegistry->createEntity<Position, Velocity>();
+    m_entityRegistry->createEntity<Position>();
+    m_entityRegistry->createEntity<Position, Velocity>();
 
     EXPECT_EQ(m_entityRegistry->archetypeCount(), 2);
 }
@@ -821,7 +821,7 @@ TEST_F(ECSTest, ViewSubsetWithUnregisteredComponentThrows)
         int data;
     };
 
-    EXPECT_THROW(m_entityRegistry->viewSubset<UnregisteredComponent>(), std::runtime_error);
+    EXPECT_THROW((void)m_entityRegistry->viewSubset<UnregisteredComponent>(), std::runtime_error);
 }
 
 TEST_F(ECSTest, RemoveNonExistentComponentDoesNotCrash)

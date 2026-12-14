@@ -148,11 +148,20 @@ TEST(TypelessVectorTest, EraseRemovesAndSwapsLast)
 
 TEST(TypelessVectorTest, WorksWithDifferentTypesSameStride)
 {
-    size_t stride = std::max(sizeof(Foo), sizeof(Bar));
+    // pushBack() copies exactly `stride` bytes, so each source must span a full slot.
+    union Slot
+    {
+        Foo foo;
+        Bar bar;
+    };
+
+    size_t stride = sizeof(Slot);
     TypelessVector vec(stride, 2);
 
-    Foo f{1, 2.0f};
-    Bar b{'z', 99.9};
+    Slot f{};
+    f.foo = Foo{1, 2.0f};
+    Slot b{};
+    b.bar = Bar{'z', 99.9};
 
     vec.pushBack(&f);
     vec.pushBack(&b);

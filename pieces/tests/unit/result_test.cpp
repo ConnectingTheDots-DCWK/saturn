@@ -63,13 +63,13 @@ TEST(ResultTest, OkAndErrStates)
 TEST(ResultTest, UnwrapThrowsOnErr)
 {
     auto errRes = Result<int, std::string>::Err("oops");
-    EXPECT_THROW(errRes.unwrap(), std::runtime_error);
+    EXPECT_THROW((void)errRes.unwrap(), std::runtime_error);
 }
 
 TEST(ResultTest, ErrorThrowsOnOk)
 {
     auto okRes = Result<int, std::string>::Ok(10);
-    EXPECT_THROW(okRes.error(), std::runtime_error);
+    EXPECT_THROW((void)okRes.error(), std::runtime_error);
 }
 
 TEST(ResultTest, AndThenChainsOnOk)
@@ -154,7 +154,7 @@ TEST(ChainingTest, ShortCircuitOnFirstErr)
 {
     auto result = Err<int, std::string>("fail1")
                       .andThen(multiplyByTwo)
-                      .andThen([](int v) { return Err<int, std::string>("fail2"); });
+                      .andThen([](int) { return Err<int, std::string>("fail2"); });
 
     EXPECT_TRUE(result.isErr());
     EXPECT_EQ(result.error(), "fail1");
@@ -164,7 +164,7 @@ TEST(ChainingTest, MultipleOrElseChaining)
 {
     auto result = Err<int, std::string>("e1")
                       .orElse([](const std::string& e) { return Err<int, std::string>(e + ":e2"); })
-                      .orElse([](const std::string& e) { return Ok<int, std::string>(0); });
+                      .orElse([](const std::string&) { return Ok<int, std::string>(0); });
 
     EXPECT_TRUE(result.isOk());
     EXPECT_EQ(result.unwrap(), 0);
@@ -185,7 +185,7 @@ TEST(ChainingTest, AndThenThenOrElse)
     auto result =
         Ok<int, std::string>(5)
             .andThen([](int v) { return Err<int, std::string>("err:" + std::to_string(v)); })
-            .orElse([](const std::string& e) { return Ok<int, std::string>(-1); });
+            .orElse([](const std::string&) { return Ok<int, std::string>(-1); });
 
     EXPECT_TRUE(result.isOk());
     EXPECT_EQ(result.unwrap(), -1);

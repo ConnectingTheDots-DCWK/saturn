@@ -136,6 +136,7 @@ TEST_F(StackAllocatorTest, DeallocateWrongOrderThrows)
 {
     int* ptr1 = stackAlloc.allocate(1);
     int* ptr2 = stackAlloc.allocate(1);
+    ASSERT_NE(ptr2, nullptr);
     EXPECT_THROW(stackAlloc.deallocate(ptr1, 1), std::runtime_error);
 }
 
@@ -193,6 +194,7 @@ TEST_F(AutomaticIdxPoolAllocatorTest, DeallocateRandomOrderWorks)
 TEST_F(AutomaticIdxPoolAllocatorTest, AllocateCountFailsIfNotEnoughContiguousSlots)
 {
     int* ptr1 = poolAlloc.allocate(kCapacity - 2);
+    ASSERT_NE(ptr1, nullptr);
 
     EXPECT_EQ(poolAlloc.allocate(4), nullptr);
 }
@@ -366,6 +368,8 @@ TEST_F(FreeListAllocatorTest, ResetClearsAllocator)
     void* ptr1 = freeListAlloc.allocate(256);
     void* ptr2 = freeListAlloc.allocate(512);
 
+    ASSERT_NE(ptr1, nullptr);
+    ASSERT_NE(ptr2, nullptr);
     EXPECT_GT(freeListAlloc.used(), 0);
 
     freeListAlloc.reset();
@@ -533,7 +537,6 @@ TEST_F(WorstFitAllocatorTest, AllocatesLargestBlock)
     ASSERT_NE(ptr2, nullptr);
 
     // Worst-fit should allocate from largest available block
-    size_t largestBefore = worstFitAlloc.getLargestFreeBlock();
     void* ptr3 = worstFitAlloc.allocate(128);
 
     EXPECT_NE(ptr3, nullptr);

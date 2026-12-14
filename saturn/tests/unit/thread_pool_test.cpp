@@ -345,7 +345,6 @@ TEST_F(ThreadPoolTest, HeavyComputationTask)
 TEST_F(ThreadPoolTest, HighThroughput)
 {
     constexpr int numTasks = 100000;
-    constexpr int workIterations = 10;
 
     std::atomic<int> counter{0};
     std::vector<TaskFuture<void>> futures;
@@ -355,7 +354,7 @@ TEST_F(ThreadPoolTest, HighThroughput)
 
     for (int i = 0; i < numTasks; ++i)
     {
-        auto future = pool->enqueueToWorker([&counter, workIterations]()
+        auto future = pool->enqueueToWorker([&counter]()
                                             { counter.fetch_add(1, std::memory_order_relaxed); });
 
         if (future.has_value()) futures.push_back(std::move(future.value()));
