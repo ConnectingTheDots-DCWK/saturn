@@ -162,7 +162,7 @@ function(configure_for_build_type target)
 
   endif()
 
-  # Sanitizers configuration
+  # Sanitizers configuration (ASan+UBSan; TSan is incompatible with ASan)
   if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
 
     target_compile_options(
@@ -173,15 +173,13 @@ function(configure_for_build_type target)
               -fno-optimize-sibling-calls
               -fno-inline
               -fno-common
-              -fms-runtime-lib=dll_dbg
               -fsanitize=address
-              -fsanitize=undefined
-              -fsanitize=thread>)
+              -fsanitize=undefined>)
     target_compile_definitions(
       ${target} PRIVATE $<$<CONFIG:Sanitizers>:SATURN_SANITIZERS>)
     target_link_options(
       ${target} PRIVATE $<$<CONFIG:Sanitizers>:-fsanitize=address
-      -fsanitize=undefined -fsanitize=thread>)
+      -fsanitize=undefined>)
 
   elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
 
