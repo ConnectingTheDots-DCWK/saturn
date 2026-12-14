@@ -1,6 +1,8 @@
 # Engine build and unit tests on every PR and on main, through tool/check.sh
 # (the same entry the pre-push hook runs). Linux GCC, linux-debug preset only;
 # Windows, Emscripten, Android and the sanitizer preset are not built here.
+# clang-tidy (LLVM 18, the repo's .clang-tidy) runs on the same compile
+# database as a report: it fails only when a file cannot be analysed.
 name: CI
 
 on:
@@ -40,7 +42,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            ninja-build glslc libvulkan-dev \
+            ninja-build glslc libvulkan-dev clang-tidy-18 \
             libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
             libxkbcommon-dev libwayland-dev libgl1-mesa-dev pkg-config autoconf automake libtool
 
@@ -63,3 +65,15 @@ jobs:
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
           export VCPKG_ROOT="$RUNNER_TEMP/vcpkg"
           bash tool/check.sh
+
+      - name: clang-tidy report (tool/tidy.sh)
+        run: CLANG_TIDY=clang-tidy-18 bash tool/tidy.sh
+
+      - name: Upload clang-tidy log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-tidy-log
+          path: out/build/debug/clang-tidy.log
+          retention-days: 7
+          if-no-files-found: ignore

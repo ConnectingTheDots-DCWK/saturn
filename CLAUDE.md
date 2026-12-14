@@ -49,6 +49,7 @@ Module files are authoritative for local invariants and modification rules; read
 ```sh
 bash tool/check.sh                          # defines green: linux-debug configure, build, ctest (needs VCPKG_ROOT)
 PRESET=clang-sanitizers bash tool/check.sh  # ASan + UBSan
+bash tool/tidy.sh                           # clang-tidy 18 report (after check.sh)
 ./out/build/debug/saturn/tests/saturn_tests --gtest_filter=ECS*
 ./out/build/debug/saturn/bench/saturn_bench
 ```
