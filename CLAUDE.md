@@ -235,8 +235,8 @@ docsgen --input ./saturn/include --output ./docs
 
 Shaders are compiled automatically post-build via:
 
-- Windows: `scripts/compile_shaders.ps1`
-- Linux/Mac: `scripts/compile_shaders.sh`
+- Windows: `tool/compile_shaders.ps1`
+- Linux/Mac: `tool/compile_shaders.sh`
 
 Manual compilation is rarely needed as CMake handles this.
 

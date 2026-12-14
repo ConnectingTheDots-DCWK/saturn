@@ -22,7 +22,7 @@
       "type": "shell",
       "command": "python",
       "args": [
-        "./scripts/jni_on_load_generator.py",
+        "./tool/jni_on_load_generator.py",
         "-i",
         ".\\saturn_bridge_android\\src\\main\\java\\com\\saturn\\",
         "-o",
