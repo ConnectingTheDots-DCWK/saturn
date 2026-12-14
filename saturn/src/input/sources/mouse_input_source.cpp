@@ -246,7 +246,7 @@ const glm::vec2 MouseInputSource::getAveragedWheelDeltas() const
 
     for (size_t i = 0; i < m_mouseScrollWheelSamples.size(); ++i)
     {
-        // Offset is already a delta as wheel can scroll inifinitely
+        // Offset is already a delta as wheel can scroll infinitely
         sum += m_mouseScrollWheelSamples[i].offset;
     }
 

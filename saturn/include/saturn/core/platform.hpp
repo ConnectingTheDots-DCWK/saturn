@@ -44,7 +44,7 @@ class SATURN_API PlatformContext
  * @brief Abstract base class representing the platform layer of the application.
  *
  * This class provides a generic interface for handling the platform-specific aspects of the
- * application lifecycle and the platform context resouces.
+ * application lifecycle and the platform context resources.
  *
  * Web and mobile runtimes are the primary reasons for this class, as they require specific
  * initialization, running, pausing, resuming, and shutdown behaviors that differ from traditional

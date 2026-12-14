@@ -20,7 +20,7 @@ for ext in "${extensions[@]}"; do
         filename=$(basename "$file")
         base="${filename%.*}"
         outputFile="$outputDir/${base}.${ext}.spv"
-        
+
         # Check if compiled file exists and is newer than source
         if [ -f "$outputFile" ] && [ "$file" -ot "$outputFile" ]; then
             echo "Skipping $file (already up to date)"
