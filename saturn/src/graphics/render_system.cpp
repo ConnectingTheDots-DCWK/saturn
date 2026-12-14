@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -68,7 +69,11 @@ std::unique_ptr<RenderSystem> RenderSystem::create(RendererAPIType _apiType)
 #else
             throw std::runtime_error("Vulkan backend is not supported on Emscripten platform");
 #endif
+        case RendererAPIType::none:
+            break;
     }
+
+    throw std::runtime_error("No renderer backend selected");
 }
 
 pieces::Result<RenderContext*, std::string> RenderSystem::createContext(

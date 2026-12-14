@@ -67,6 +67,8 @@ class TypelessVector final
         _other.m_stride = 0;
         _other.m_size = 0;
         _other.m_capacity = 0;
+
+        return *this;
     }
 
     TypelessVector(const TypelessVector&) = delete;

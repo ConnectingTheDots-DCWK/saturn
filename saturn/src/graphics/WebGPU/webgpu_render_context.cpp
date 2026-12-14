@@ -18,22 +18,22 @@ namespace webgpu
 
 WebGPURenderContext::WebGPURenderContext(const window::Window* _window,
                                          const RenderContextSettings& _settings)
-    : m_instance(nullptr),
+    : RenderContext(_window, _settings),
+      m_instance(nullptr),
       m_surface(nullptr),
       m_adapter(nullptr),
       m_device(nullptr),
-      m_presentQueue(nullptr),
-      RenderContext(_window, _settings) {};
+      m_presentQueue(nullptr) {};
 
 pieces::RefResult<RenderContext, std::string> WebGPURenderContext::initialize(
-    RenderSystem* _renderSystem)
+    [[maybe_unused]] RenderSystem* _renderSystem)
 {
     auto window = getWindow();
 
+    m_instance = createInstance();
+
     m_surface = glfwCreateWindowWGPUSurface(m_instance,
                                             static_cast<GLFWwindow*>(window->getNativeHandle()));
-
-    m_instance = createInstance();
 
     m_adapter = requestAdapter(m_instance, m_surface);
 
@@ -46,8 +46,9 @@ pieces::RefResult<RenderContext, std::string> WebGPURenderContext::initialize(
 
     m_presentQueue = wgpuDeviceGetQueue(m_device);
 
-    WGPUQueueWorkDoneCallback onQueueWorkDone =
-        [](WGPUQueueWorkDoneStatus status, void* userData1, void* userData2)
+    WGPUQueueWorkDoneCallback onQueueWorkDone = [](WGPUQueueWorkDoneStatus status,
+                                                   [[maybe_unused]] void* userData1,
+                                                   [[maybe_unused]] void* userData2)
     {
         switch (status)
         {
@@ -69,6 +70,8 @@ pieces::RefResult<RenderContext, std::string> WebGPURenderContext::initialize(
     };
 
     WGPUQueueWorkDoneCallbackInfo workDoneCallbackInfo = {
+        .nextInChain = nullptr,
+        .mode = WGPUCallbackMode::WGPUCallbackMode_AllowSpontaneous,
         .callback = onQueueWorkDone,
         .userdata1 = nullptr,
         .userdata2 = nullptr,

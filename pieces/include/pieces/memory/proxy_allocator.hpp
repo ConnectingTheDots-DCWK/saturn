@@ -41,11 +41,11 @@ class ProxyAllocator final : public NonCopyable<ProxyAllocator<T, A>>,
                             const OnDeallocateCallback& _onDeallocate,
                             const OnConstructCallback& _onConstruct,
                             const OnDestroyCallback& _onDestroy)
-        : m_allocator(_allocator),
-          m_onAllocate(_onAllocate),
+        : m_onAllocate(_onAllocate),
           m_onDeallocate(_onDeallocate),
           m_onConstruct(_onConstruct),
-          m_onDestroy(_onDestroy)
+          m_onDestroy(_onDestroy),
+          m_allocator(_allocator)
     {
         if (!_allocator) throw std::invalid_argument("Allocator cannot be null.");
     }
@@ -64,10 +64,15 @@ class ProxyAllocator final : public NonCopyable<ProxyAllocator<T, A>>,
         m_allocator->deallocate(static_cast<T*>(_ptr), _count);
     }
 
+    /**
+     * @note The construct callback receives the destination pointer and, when constructing from a
+     * single argument of type U (copy/move), a pointer to that source object; nullptr otherwise.
+     * Arguments are only forwarded once, to the underlying allocator.
+     */
     template <typename U, typename... Args>
     void construct(U* _ptr, Args&&... _args) noexcept(std::is_nothrow_constructible_v<U, Args...>)
     {
-        if (_ptr) m_onConstruct(static_cast<void*>(_ptr), std::forward<Args>(_args)...);
+        if (_ptr) m_onConstruct(static_cast<void*>(_ptr), sourceOf<U>(_args...));
         m_allocator->construct(_ptr, std::forward<Args>(_args)...);
     }
 
@@ -82,6 +87,17 @@ class ProxyAllocator final : public NonCopyable<ProxyAllocator<T, A>>,
 
     // Not instrumentable but required by the Allocator concept.
     [[nodiscard]] Byte* getBuffer() const noexcept { return m_allocator->getBuffer(); }
+
+   private:
+    template <typename U, typename... Args>
+    static const void* sourceOf([[maybe_unused]] const Args&... _args) noexcept
+    {
+        if constexpr (sizeof...(Args) == 1 &&
+                      (std::is_same_v<std::remove_cvref_t<Args>, std::remove_cv_t<U>> && ...))
+            return static_cast<const void*>(std::addressof(_args...));
+        else
+            return nullptr;
+    }
 };
 
 } // namespace pieces

@@ -21,24 +21,26 @@ WGPUAdapter requestAdapter(WGPUInstance _instance, WGPUSurface _surface)
         [](WGPURequestAdapterStatus _status, WGPUAdapter _adapter, WGPUStringView _message,
            void* _userData1, [[maybe_unused]] void* _userData2)
     {
-        UserData& userData = *reinterpret_cast<UserData*>(_userData1);
+        UserData& userData1 = *reinterpret_cast<UserData*>(_userData1);
 
         if (_status == WGPURequestAdapterStatus_Success)
         {
-            userData.adapter = _adapter;
+            userData1.adapter = _adapter;
         }
         else
         {
             SATURN_ERROR("Could not request WebGPU adapter: {}", _message.data);
         }
 
-        userData.requestEnded = true;
+        userData1.requestEnded = true;
     };
 
     WGPURequestAdapterCallbackInfo callbackInfo = {
+        .nextInChain = nullptr,
         .mode = WGPUCallbackMode::WGPUCallbackMode_AllowSpontaneous,
         .callback = onAdapterRequestEnded,
         .userdata1 = (void*)&userData,
+        .userdata2 = nullptr,
     };
 
     WGPURequestAdapterOptions adapterOpts = {};
@@ -112,9 +114,9 @@ WGPUDevice createDevice(WGPUAdapter _adapter)
 
     UserData userData;
 
-    WGPURequestDeviceCallback onDeviceRequestEnded = [](WGPURequestDeviceStatus _status,
-                                                        WGPUDevice _device, WGPUStringView _message,
-                                                        void* _userData1, void* _userData2)
+    WGPURequestDeviceCallback onDeviceRequestEnded =
+        [](WGPURequestDeviceStatus _status, WGPUDevice _device, WGPUStringView _message,
+           void* _userData1, [[maybe_unused]] void* _userData2)
     {
         UserData& userData1 = *reinterpret_cast<UserData*>(_userData1);
 
@@ -130,20 +132,20 @@ WGPUDevice createDevice(WGPUAdapter _adapter)
         userData1.requestEnded = true;
     };
 
-    WGPUDeviceLostCallback onDeviceLost = [](const WGPUDevice* _device,
-                                             WGPUDeviceLostReason _reason, WGPUStringView _message,
-                                             void* _userData1, void* _userData2)
+    WGPUDeviceLostCallback onDeviceLost =
+        [](const WGPUDevice*, WGPUDeviceLostReason, WGPUStringView _message, void*, void*)
     { SATURN_ERROR("WebGPU device lost: {}", _message.data); };
 
     WGPUDeviceLostCallbackInfo onDeviceLostCallbackInfo = {
+        .nextInChain = nullptr,
+        .mode = WGPUCallbackMode::WGPUCallbackMode_AllowSpontaneous,
         .callback = onDeviceLost,
         .userdata1 = nullptr,
         .userdata2 = nullptr,
     };
 
-    WGPUUncapturedErrorCallback onDeviceError = [](const WGPUDevice* _device, WGPUErrorType _type,
-                                                   WGPUStringView _message, void* _userData1,
-                                                   void* _userData2)
+    WGPUUncapturedErrorCallback onDeviceError =
+        [](const WGPUDevice*, WGPUErrorType _type, WGPUStringView _message, void*, void*)
     {
         switch (_type)
         {
@@ -163,12 +165,14 @@ WGPUDevice createDevice(WGPUAdapter _adapter)
     };
 
     WGPUUncapturedErrorCallbackInfo uncapturedErrorCallbackInfo = {
+        .nextInChain = nullptr,
         .callback = onDeviceError,
         .userdata1 = nullptr,
         .userdata2 = nullptr,
     };
 
     WGPURequestDeviceCallbackInfo callbackInfo = {
+        .nextInChain = nullptr,
         .mode = WGPUCallbackMode::WGPUCallbackMode_AllowSpontaneous,
         .callback = onDeviceRequestEnded,
         .userdata1 = (void*)&userData,

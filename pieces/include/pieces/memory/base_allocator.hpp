@@ -41,7 +41,7 @@ class BaseAllocator final : public NonCopyable<BaseAllocator<T>>, NonMovable<Bas
         if (owns(_ptr) && _count > 0) ::operator delete(_ptr);
     }
 
-    template <typename U, typename... Args>
+    template <typename... Args>
     void construct(T* _ptr, Args&&... _args)
     {
         if (!owns(_ptr)) throw std::invalid_argument("Pointer cannot be null.");
@@ -60,7 +60,8 @@ class BaseAllocator final : public NonCopyable<BaseAllocator<T>>, NonMovable<Bas
 
     [[nodiscard]] bool owns(void* _ptr) const noexcept { return _ptr != nullptr; }
 
-    bool operator==(const BaseAllocator& _other) const noexcept { return *this == _other; }
+    // Stateless: any two instances can free each other's allocations.
+    bool operator==(const BaseAllocator&) const noexcept { return true; }
     bool operator!=(const BaseAllocator& _other) const noexcept { return !(*this == _other); };
 };
 

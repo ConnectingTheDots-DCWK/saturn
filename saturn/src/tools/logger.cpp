@@ -36,6 +36,7 @@ bool Logger::initialize(const Config& _config) noexcept
 {
     assert(s_instance == nullptr && "Logger already exists!");
     s_instance = new Logger();
+    s_instance->m_config = _config;
     return true;
 }
 

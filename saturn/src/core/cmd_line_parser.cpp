@@ -27,6 +27,7 @@ bool CommandLineParser::initialize(const Config& _config) noexcept
 {
     assert(s_instance == nullptr && "CommandLineParser already exists!");
     s_instance = new CommandLineParser();
+    s_instance->setConfig(_config);
     return true;
 }
 
@@ -428,7 +429,7 @@ void CommandLineParser::registerBuiltinOptions()
 
     registerOption("help", "h", "Show help", "Display this help message and exit",
                    CmdOptionValueTypes::none, true,
-                   [=](const std::vector<ArgumentValue>&) -> bool
+                   [this](const std::vector<ArgumentValue>&) -> bool
                    {
                        core::SystemConsole::print(getHelpText());
                        return true;
