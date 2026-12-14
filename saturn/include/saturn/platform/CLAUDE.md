@@ -1,6 +1,6 @@
 # saturn/platform
 
-Platform lifecycle, system services and per-target implementations in `saturn/include/saturn/platform/` and `saturn/src/platform/`. Root: [root CLAUDE.md](../../CLAUDE.md).
+Platform lifecycle, system services and per-target implementations in `saturn/include/saturn/platform/` and `saturn/src/platform/`. Root: [root CLAUDE.md](../../../../CLAUDE.md).
 
 See also:
 

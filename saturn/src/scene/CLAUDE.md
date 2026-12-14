@@ -1,11 +1,11 @@
 # saturn/scene
 
-Planned scene graph and scene management. Nothing here is implemented or built. Root: [root CLAUDE.md](../../CLAUDE.md).
+Planned scene graph and scene management. Nothing here is implemented or built. Root: [root CLAUDE.md](../../../CLAUDE.md).
 
 See also:
 
-- [ecs](../ecs/CLAUDE.md) (mandatory): a scene would wrap an entity registry; ECS must never depend on scene.
-- [core](../core/CLAUDE.md) (mandatory): the scene system would be an engine system with the lifecycle defined there.
+- [ecs](../../include/saturn/ecs/CLAUDE.md) (mandatory): a scene would wrap an entity registry; ECS must never depend on scene.
+- [core](../../include/saturn/core/CLAUDE.md) (mandatory): the scene system would be an engine system with the lifecycle defined there.
 
 ## What is here
 

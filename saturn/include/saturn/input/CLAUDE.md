@@ -1,12 +1,12 @@
 # saturn/input
 
-Three-layer input system (sources, per-window contexts, named actions): `saturn/include/saturn/input/` and `saturn/src/input/`. Root: `../../CLAUDE.md`.
+Three-layer input system (sources, per-window contexts, named actions): `saturn/include/saturn/input/` and `saturn/src/input/`. Root: `../../../../CLAUDE.md`.
 
 See also:
-- `saturn/window/CLAUDE.md` (mandatory): window/ pumps the platform event queue; input reads state after that poll.
-- `saturn/core/CLAUDE.md` (mandatory): InputSystem is an EngineSystem driven by `Application::update()`.
-- `saturn/platform/CLAUDE.md` (optional): platform input backends (GLFW, Win32, AGDK).
-- `saturn/graphics/CLAUDE.md` (optional): input and rendering do not depend on each other.
+- `saturn/include/saturn/window/CLAUDE.md` (mandatory): window/ pumps the platform event queue; input reads state after that poll.
+- `saturn/include/saturn/core/CLAUDE.md` (mandatory): InputSystem is an EngineSystem driven by `Application::update()`.
+- `saturn/include/saturn/platform/CLAUDE.md` (optional): platform input backends (GLFW, Win32, AGDK).
+- `saturn/include/saturn/graphics/CLAUDE.md` (optional): input and rendering do not depend on each other.
 
 ## What is here
 

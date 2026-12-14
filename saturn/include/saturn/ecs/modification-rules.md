@@ -1,6 +1,6 @@
 # saturn/ecs modification rules
 
-Shard of `saturn/ecs/CLAUDE.md`. Read before editing files under `saturn/include/saturn/ecs/`.
+Shard of `saturn/include/saturn/ecs/CLAUDE.md`. Read before editing files under `saturn/include/saturn/ecs/`.
 
 ## Safe to change
 

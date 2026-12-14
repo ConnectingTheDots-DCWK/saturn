@@ -1,6 +1,6 @@
 # saturn/ecs component construction
 
-Shard of `saturn/ecs/CLAUDE.md`. Read when changing how components are constructed or passed arguments.
+Shard of `saturn/include/saturn/ecs/CLAUDE.md`. Read when changing how components are constructed or passed arguments.
 
 ## Rules
 

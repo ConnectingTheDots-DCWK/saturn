@@ -3,8 +3,8 @@
 Header-only utility library under `pieces/include/pieces/`, with no saturn dependency. Root: `../CLAUDE.md`.
 
 See also:
-- `../saturn/ecs/CLAUDE.md` (mandatory for BitSet changes): `ComponentSignature` is `pieces::BitSet`.
-- `../saturn/core/CLAUDE.md` (optional): lifecycle methods return `pieces::RefResult`.
+- `../saturn/include/saturn/ecs/CLAUDE.md` (mandatory for BitSet changes): `ComponentSignature` is `pieces::BitSet`.
+- `../saturn/include/saturn/core/CLAUDE.md` (optional): lifecycle methods return `pieces::RefResult`.
 
 ## What is here
 

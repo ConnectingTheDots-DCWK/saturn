@@ -1,6 +1,6 @@
 # saturn/window
 
-Cross-platform window abstraction and its GLFW and AGDK implementations, in `saturn/include/saturn/window/` and `saturn/src/window/`. Root: [root CLAUDE.md](../../CLAUDE.md).
+Cross-platform window abstraction and its GLFW and AGDK implementations, in `saturn/include/saturn/window/` and `saturn/src/window/`. Root: [root CLAUDE.md](../../../../CLAUDE.md).
 
 See also:
 

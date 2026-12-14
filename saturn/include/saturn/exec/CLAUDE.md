@@ -1,11 +1,11 @@
 # saturn/exec
 
-Multi-threaded task execution for the saturn library: `saturn/include/saturn/exec/` and `saturn/src/exec/`. Root: `../../CLAUDE.md`.
+Multi-threaded task execution for the saturn library: `saturn/include/saturn/exec/` and `saturn/src/exec/`. Root: `../../../../CLAUDE.md`.
 
 See also:
 - `pieces/CLAUDE.md` (mandatory): `Result` and the `Task<T>` coroutine type are defined there, not here.
-- `saturn/core/CLAUDE.md` (optional): Application may own the ThreadPool lifetime; core/ owns lifecycle.
-- `saturn/ecs/CLAUDE.md` (optional): ECS must not depend on exec; callers parallelise `forEach` themselves.
+- `saturn/include/saturn/core/CLAUDE.md` (optional): Application may own the ThreadPool lifetime; core/ owns lifecycle.
+- `saturn/include/saturn/ecs/CLAUDE.md` (optional): ECS must not depend on exec; callers parallelise `forEach` themselves.
 
 ## What is here
 

@@ -20,15 +20,15 @@ Module files are authoritative for local invariants and modification rules; read
 | Path | Scope |
 |---|---|
 | `pieces/` | Header-only, dependency-free utilities (containers, allocators, `Result`, SIMD); `pieces/CLAUDE.md` |
-| `saturn/include/`, `saturn/src/` | Engine library; per-subsystem notes in `saturn/<subsystem>/CLAUDE.md` |
-| `saturn/core/` | Application lifecycle, system registry; `saturn/core/CLAUDE.md` |
-| `saturn/ecs/` | Archetypal, type-erased ECS; `saturn/ecs/CLAUDE.md` |
-| `saturn/exec/` | ThreadPool, TaskFuture; `saturn/exec/CLAUDE.md` |
-| `saturn/graphics/` | Vulkan and WebGPU backends; `saturn/graphics/CLAUDE.md` |
-| `saturn/input/` | Sources, contexts, actions; `saturn/input/CLAUDE.md` |
-| `saturn/platform/` | Win32/POSIX/AGDK/Emscripten/GLFW; `saturn/platform/CLAUDE.md` |
-| `saturn/window/` | Window management; `saturn/window/CLAUDE.md` |
-| `saturn/scene/` | Scene graph, in development; `saturn/scene/CLAUDE.md` |
+| `saturn/include/saturn/<x>/`, `saturn/src/<x>/` | Engine library; each subsystem's notes sit with its headers, `src/` holds a pointer |
+| `core` | Application lifecycle, system registry; `saturn/include/saturn/core/CLAUDE.md` |
+| `ecs` | Archetypal, type-erased ECS; `saturn/include/saturn/ecs/CLAUDE.md` |
+| `exec` | ThreadPool, TaskFuture; `saturn/include/saturn/exec/CLAUDE.md` |
+| `graphics` | Vulkan and WebGPU backends; `saturn/include/saturn/graphics/CLAUDE.md` |
+| `input` | Sources, contexts, actions; `saturn/include/saturn/input/CLAUDE.md` |
+| `platform` | Win32/POSIX/AGDK/Emscripten/GLFW; `saturn/include/saturn/platform/CLAUDE.md` |
+| `window` | Window management; `saturn/include/saturn/window/CLAUDE.md` |
+| `scene` | Scene graph, in development; `saturn/src/scene/CLAUDE.md` |
 | `testbed/`, `testbed_android/` | Sandbox apps for engine features |
 | `editor/` | Flutter editor (pub workspace, fvm) |
 | `docs/` | Astro + Starlight site; `docs/CLAUDE.md` |
@@ -39,10 +39,10 @@ Module files are authoritative for local invariants and modification rules; read
 
 | Change | Read |
 |---|---|
-| New engine system | `saturn/core/CLAUDE.md`, the subsystem's file |
-| Component or storage change | `saturn/ecs/CLAUDE.md`, `pieces/CLAUDE.md` |
-| New platform or backend | `saturn/platform/CLAUDE.md`, `saturn/window/CLAUDE.md`, `saturn/graphics/CLAUDE.md` |
-| Async work in a system | `saturn/exec/CLAUDE.md`, `saturn/core/CLAUDE.md` |
+| New engine system | `saturn/include/saturn/core/CLAUDE.md`, the subsystem's file |
+| Component or storage change | `saturn/include/saturn/ecs/CLAUDE.md`, `pieces/CLAUDE.md` |
+| New platform or backend | `saturn/include/saturn/platform/CLAUDE.md`, `saturn/include/saturn/window/CLAUDE.md`, `saturn/include/saturn/graphics/CLAUDE.md` |
+| Async work in a system | `saturn/include/saturn/exec/CLAUDE.md`, `saturn/include/saturn/core/CLAUDE.md` |
 
 ## Verifying a change
 

@@ -1,6 +1,6 @@
 # saturn/core
 
-Application lifecycle, engine system ownership, platform services and the entry point, under `saturn/include/saturn/core/` and `saturn/src/core/`, plus `saturn/include/saturn/entry_point.hpp`. Root: `../../CLAUDE.md`.
+Application lifecycle, engine system ownership, platform services and the entry point, under `saturn/include/saturn/core/` and `saturn/src/core/`, plus `saturn/include/saturn/entry_point.hpp`. Root: `../../../../CLAUDE.md`.
 
 See also:
 - `../platform/CLAUDE.md` (mandatory for `Platform` changes): every backend implements the `Platform` interface.

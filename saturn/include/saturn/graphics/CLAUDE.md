@@ -1,12 +1,12 @@
 # saturn/graphics
 
-Rendering abstraction and its Vulkan and WebGPU backends: `saturn/include/saturn/graphics/` and `saturn/src/graphics/`. Root: `../../CLAUDE.md`.
+Rendering abstraction and its Vulkan and WebGPU backends: `saturn/include/saturn/graphics/` and `saturn/src/graphics/`. Root: `../../../../CLAUDE.md`.
 
 See also:
-- `saturn/window/CLAUDE.md` (mandatory): every RenderContext targets a `Window`, which window/ creates.
-- `saturn/core/CLAUDE.md` (mandatory): RenderSystem is an EngineSystem; Application owns its lifecycle.
-- `saturn/platform/CLAUDE.md` (optional): platform surface creation and conditional compilation.
-- `saturn/input/CLAUDE.md` (optional): input does not depend on rendering.
+- `saturn/include/saturn/window/CLAUDE.md` (mandatory): every RenderContext targets a `Window`, which window/ creates.
+- `saturn/include/saturn/core/CLAUDE.md` (mandatory): RenderSystem is an EngineSystem; Application owns its lifecycle.
+- `saturn/include/saturn/platform/CLAUDE.md` (optional): platform surface creation and conditional compilation.
+- `saturn/include/saturn/input/CLAUDE.md` (optional): input does not depend on rendering.
 
 ## What is here
 
@@ -20,7 +20,7 @@ See also:
 
 ## Boundary
 
-- **This module knows nothing about ECS or scenes.** It must not include `saturn/ecs/` or `saturn/scene/`. Scene integration belongs in scene/. Guard: manual.
+- **This module knows nothing about ECS or scenes.** It must not include `saturn/include/saturn/ecs/` headers or scene code (`saturn/src/scene/`). Scene integration belongs in scene. Guard: manual.
 - **Window creation and the event loop are not here.** graphics takes a `window::Window*` and creates a context for it.
 - **Ownership:** Application owns RenderSystem. RenderSystem owns RenderContexts, keyed by `Window*`. RenderContext owns its swapchain, framebuffers and command pools.
 - **Materials, meshes, lights and asset loading are user code.** Guard: manual.

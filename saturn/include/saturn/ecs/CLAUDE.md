@@ -1,10 +1,10 @@
 # saturn/ecs
 
-Archetype-based, type-erased, header-only ECS under `saturn/include/saturn/ecs/`; the package has no source directory. Root: `../../CLAUDE.md`.
+Archetype-based, type-erased, header-only ECS under `saturn/include/saturn/ecs/`; the package has no source directory. Root: `../../../../CLAUDE.md`.
 
 See also:
-- `../../pieces/CLAUDE.md` (mandatory for BitSet changes): `ComponentSignature` is `pieces::BitSet`.
-- `../scene/CLAUDE.md` (optional): scene/ may depend on ECS; ECS must not depend on scene/.
+- `../../../../pieces/CLAUDE.md` (mandatory for BitSet changes): `ComponentSignature` is `pieces::BitSet`.
+- `../../../src/scene/CLAUDE.md` (optional): scene/ may depend on ECS; ECS must not depend on scene/.
 - `../exec/CLAUDE.md` (optional): callers parallelize `forEach` with exec's thread pool.
 - `modification-rules.md` (mandatory before editing): safe, coordinated and frozen changes.
 - `component-construction.md` (optional): constructor-argument examples.
