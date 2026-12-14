@@ -12,7 +12,7 @@ target_link_libraries(
   pieces_tests PRIVATE pieces GTest::gtest GTest::gtest_main GTest::gmock
                        GTest::gmock_main)
 
-add_test(NAME pieces_tests COMMAND test_pieces)
+add_test(NAME pieces_tests COMMAND pieces_tests)
 
 include("${CMAKE_SOURCE_DIR}/cmake/ConfigureForBuildType.cmake")
 

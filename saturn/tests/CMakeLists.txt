@@ -12,7 +12,7 @@ target_link_libraries(
   saturn_tests PRIVATE saturn GTest::gtest GTest::gtest_main GTest::gmock
                        GTest::gmock_main)
 
-add_test(NAME saturn_tests COMMAND test_saturn)
+add_test(NAME saturn_tests COMMAND saturn_tests)
 
 include("${CMAKE_SOURCE_DIR}/cmake/ConfigureRuntimeDLLs.cmake")
 

@@ -24,6 +24,7 @@ project(
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF) # no C++20 modules used; avoids clang-scan-deps requirement
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ---------------------------
@@ -102,14 +103,10 @@ add_subdirectory("saturn")
 add_subdirectory("testbed")
 
 if(NOT ANDROID)
+  enable_testing()
   add_subdirectory("saturn/tests")
   add_subdirectory("saturn/bench")
   add_subdirectory("pieces/tests")
   add_subdirectory("pieces/bench")
   add_subdirectory("tests")
 endif()
-
-# ---------------------------
-# Enable Global Testing
-# ---------------------------
-enable_testing()
