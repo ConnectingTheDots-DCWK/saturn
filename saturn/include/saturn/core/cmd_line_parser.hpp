@@ -204,30 +204,30 @@ class CommandLineParser
     SATURN_API const Config& getConfig() noexcept { return m_config; }
 
    public:
-    SATURN_API [[nodiscard]] bool shouldTerminate() noexcept;
+    [[nodiscard]] SATURN_API bool shouldTerminate() noexcept;
 
-    SATURN_API [[nodiscard]] const std::vector<std::string> getArgs() noexcept;
+    [[nodiscard]] SATURN_API const std::vector<std::string> getArgs() noexcept;
 
-    SATURN_API [[nodiscard]] size_t getArgsCount() noexcept;
+    [[nodiscard]] SATURN_API size_t getArgsCount() noexcept;
 
-    SATURN_API [[nodiscard]] const std::string& getExecutableName() noexcept;
+    [[nodiscard]] SATURN_API const std::string& getExecutableName() noexcept;
 
-    SATURN_API [[nodiscard]] const std::string& getExecutablePath() noexcept;
+    [[nodiscard]] SATURN_API const std::string& getExecutablePath() noexcept;
 
     /**
      * @brief Check if a specific option was parsed
      */
-    SATURN_API [[nodiscard]] bool wasOptionParsed(const std::string& _optionName);
+    [[nodiscard]] SATURN_API bool wasOptionParsed(const std::string& _optionName);
 
     /**
      * @brief Get help text for all registered options
      */
-    SATURN_API [[nodiscard]] std::string getHelpText();
+    [[nodiscard]] SATURN_API std::string getHelpText();
 
     /**
      * @brief Get list of all registered option names
      */
-    SATURN_API [[nodiscard]] std::vector<std::string> getRegisteredOptions();
+    [[nodiscard]] SATURN_API std::vector<std::string> getRegisteredOptions();
 
     [[nodiscard]] static inline CommandLineParser* getInstance() { return s_instance; }
 

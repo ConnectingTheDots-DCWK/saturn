@@ -259,12 +259,12 @@ class SystemInfo
     SystemInfo& operator=(SystemInfo&&) = delete;
 
    public:
-    SATURN_API [[nodiscard]] static OSInfo getOSInfo();
-    SATURN_API [[nodiscard]] static CPUInfo getCPUInfo();
-    SATURN_API [[nodiscard]] static MemoryMetrics getMemoryMetrics();
-    SATURN_API [[nodiscard]] static std::vector<StorageDeviceInfo> getStorageDevices();
-    SATURN_API [[nodiscard]] static LocaleInfo getLocaleInfo();
-    SATURN_API [[nodiscard]] static std::vector<MonitorInfo> getMonitors();
+    [[nodiscard]] SATURN_API static OSInfo getOSInfo();
+    [[nodiscard]] SATURN_API static CPUInfo getCPUInfo();
+    [[nodiscard]] SATURN_API static MemoryMetrics getMemoryMetrics();
+    [[nodiscard]] SATURN_API static std::vector<StorageDeviceInfo> getStorageDevices();
+    [[nodiscard]] SATURN_API static LocaleInfo getLocaleInfo();
+    [[nodiscard]] SATURN_API static std::vector<MonitorInfo> getMonitors();
 };
 
 } // namespace core

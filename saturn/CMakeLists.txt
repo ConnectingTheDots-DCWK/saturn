@@ -226,7 +226,9 @@ elseif(ANDROID)
     saturn PUBLIC log android jnigraphics game-activity::game-activity
                   volk::volk GPUOpen::VulkanMemoryAllocator)
 else()
-  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  # std::stacktrace needs libstdc++'s backtrace lib (GCC, or Clang on libstdc++)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR (CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
+                                              AND NOT CMAKE_CXX_FLAGS MATCHES "-stdlib=libc\\+\\+"))
     target_link_libraries(saturn PRIVATE stdc++_libbacktrace)
   endif()
 

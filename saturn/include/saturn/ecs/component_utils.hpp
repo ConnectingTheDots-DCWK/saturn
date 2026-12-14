@@ -34,7 +34,7 @@ template <typename... Ts>
  * @return A ComponentSignature representing the combination of the specified component types.
  */
 template <typename... Ts>
-[[nodiscard]] inline constexpr ComponentSignature getSignatureFromTypes(
+[[nodiscard]] inline ComponentSignature getSignatureFromTypes(
     const ComponentRegistry* _registry)
 {
     ComponentSignature sig(_registry->maxCount());
