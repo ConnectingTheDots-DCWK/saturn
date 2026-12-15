@@ -29,7 +29,7 @@ jobs:
       # '-Werror=old-style-cast' option the baseline's benchmark port passes.
       VCPKG_COMMIT: 40a9bd4ccdf5dc14ff76d4ed47d46a226ce84a83
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           lfs: false
@@ -54,7 +54,7 @@ jobs:
           "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
 
       - name: Restore vcpkg binary cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .vcpkg-cache
           key: vcpkg-${{ runner.os }}-${{ env.VCPKG_COMMIT }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
@@ -71,7 +71,7 @@ jobs:
 
       - name: Upload clang-tidy log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: clang-tidy-log
           path: out/build/debug/clang-tidy.log
