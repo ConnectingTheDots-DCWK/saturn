@@ -19,7 +19,7 @@ include(CMakePushCheckState)
 # X86 SIMD definitions: levels, test code, flags, and macros
 set(_simd_x86_levels SSE2 SSE4_1 SSE4_2 AVX AVX2 AVX512F)
 
-if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+if(MSVC) # cl.exe and clang-cl (which sets MSVC in MSVC-mimic mode)
   set(_simd_x86_flags_SSE2 "/arch:SSE2")
   set(_simd_x86_flags_SSE4_1 "/arch:SSE2") # MSVC doesn't have specific SSE4.1
                                            # flag

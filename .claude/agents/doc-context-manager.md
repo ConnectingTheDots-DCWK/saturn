@@ -244,35 +244,35 @@ Before finalizing documentation changes:
 
 ## Engine-Specific Documentation Rules
 
-**ECS (saturn/ecs/CLAUDE.md):**
+**ECS (saturn/include/saturn/ecs/CLAUDE.md):**
 
 - Document archetype storage layout precisely
 - Clarify type-erasure mechanism
 - List component registration requirements
 - Explain generational index behavior
 
-**Threading (saturn/exec/CLAUDE.md):**
+**Threading (saturn/include/saturn/exec/CLAUDE.md):**
 
 - Document TaskFuture<T> cancellation semantics
 - Explain SharedState<T> spin-then-wait optimization
 - Clarify worker affinity control
 - List thread-safety guarantees
 
-**Rendering (saturn/graphics/CLAUDE.md):**
+**Rendering (saturn/include/saturn/graphics/CLAUDE.md):**
 
 - Document backend selection mechanism
 - Clarify frame lifecycle (beginFrame → endFrame)
 - List platform-specific surface requirements
 - Explain resource ownership model
 
-**Input (saturn/input/CLAUDE.md):**
+**Input (saturn/include/saturn/input/CLAUDE.md):**
 
 - Document three-layer architecture clearly
 - Explain action detection timing
 - Clarify context priority stacking
 - List platform-specific input source implementations
 
-**Platform (saturn/platform/CLAUDE.md):**
+**Platform (saturn/include/saturn/platform/CLAUDE.md):**
 
 - Document conditional compilation strategy
 - List platform-specific implementations

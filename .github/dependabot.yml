@@ -1,33 +1,53 @@
+# Weekly, grouped updates. The prefix carries the whole commit convention head
+# (it ends in an emoji, so Dependabot adds no colon) and there is no
+# `include: scope`, so bot commits pass the commit-msg check:
+# "chore(deps): ⬆️ Bump ...". Labels must already exist in the repository.
+# Security updates are switched on in repository settings, not here.
+# Submodules (vendor/*, editor/packages/fl_nodes) are bumped by hand.
 version: 2
-
 updates:
-  # CI
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps): ⬆️"
+    labels: [dependencies]
 
-  # VCPKG C++ core
-  - package-ecosystem: "vcpkg"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+  # Engine C++ dependencies (vcpkg.json baseline).
+  - package-ecosystem: vcpkg
+    directory: /
+    schedule: {interval: weekly, day: monday}
     open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps): ⬆️"
+    labels: [dependencies]
 
-  # Flutter editor app
-  - package-ecosystem: "pub"
-    directory: "/editor/app"
-    schedule:
-      interval: "weekly"
+  # Editor pub workspace: editor/pubspec.yaml is the root, editor/app a member.
+  - package-ecosystem: pub
+    directory: /editor
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    groups:
+      pub-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps): ⬆️"
+    labels: [dependencies]
 
-  # Dart CLI tools
-  - package-ecosystem: "pub"
-    directory: "/editor/tools"
-    schedule:
-      interval: "weekly"
-
-  # Editor-specific reusable packages (melos packages)
-  - package-ecosystem: "pub"
-    directory: "/editor/packages"
-    schedule:
-      interval: "weekly"
+  # Astro docs site (pnpm).
+  - package-ecosystem: npm
+    directory: /docs
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps): ⬆️"
+    labels: [dependencies]

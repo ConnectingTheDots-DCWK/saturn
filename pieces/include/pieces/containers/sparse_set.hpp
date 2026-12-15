@@ -220,7 +220,7 @@ class SparseSet final
     // Returns the number of keys in the sparse set (gets the dense keys size).
     [[nodiscard]] size_t size() const noexcept { return m_denseKeys.size(); }
 
-    // Wether the sparse set is empty or not (cheking the dense keys size).
+    // Whether the sparse set is empty or not (checking the dense keys size).
     [[nodiscard]] bool empty() const noexcept { return m_denseKeys.empty(); }
 
     // Unindexes all keys and values from the sparse set.

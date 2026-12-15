@@ -1,8 +1,29 @@
 {
+  "extraKnownMarketplaces": {
+    "connectingthedots": {
+      "source": {
+        "source": "github",
+        "repo": "ConnectingTheDots-DCWK/ctd_harness"
+      }
+    }
+  },
   "enabledPlugins": {
+    "ctd@connectingthedots": true,
     "claude-code-builder@claude-code-builder": true,
     "safety-net@cc-marketplace": true,
     "typescript-lsp@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.production)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)"
+    ]
   }
 }

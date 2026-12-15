@@ -19,9 +19,9 @@ foreach ($ext in $extensions) {
     Get-ChildItem -Path $InputDir -Filter "*.$ext" | ForEach-Object {
         $inputFile = $_.FullName
         $outputFile = Join-Path $OutputDir ($_.BaseName + ".$ext.spv")
-        
+
         # Check if the output file exists and is newer than the input file
-        if ((Test-Path $outputFile) -and 
+        if ((Test-Path $outputFile) -and
             ((Get-Item $outputFile).LastWriteTime -gt (Get-Item $inputFile).LastWriteTime)) {
             Write-Host "Skipping $inputFile (already up to date)"
             $skippedCount++

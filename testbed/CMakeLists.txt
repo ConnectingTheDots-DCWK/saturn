@@ -58,7 +58,7 @@ if(ANDROID)
       COMMAND ${CMAKE_COMMAND} -E echo "Copying shaders to Android assets..."
       COMMAND
         powershell -ExecutionPolicy Bypass -File
-        "${CMAKE_SOURCE_DIR}/scripts/compile_shaders.ps1" -InputDir
+        "${CMAKE_SOURCE_DIR}/tool/compile_shaders.ps1" -InputDir
         "${SHADER_INPUT_DIR}" -CompileDir
         "${CMAKE_SOURCE_DIR}/assets/shaders/vulkan/bin" -OutputDir
         "${ANDROID_SHADER_DIR}"
@@ -70,7 +70,7 @@ if(ANDROID)
       POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E echo "Copying shaders to Android assets..."
       COMMAND
-        "${CMAKE_SOURCE_DIR}/scripts/compile_shaders.sh" "${SHADER_INPUT_DIR}"
+        "${CMAKE_SOURCE_DIR}/tool/compile_shaders.sh" "${SHADER_INPUT_DIR}"
         "${CMAKE_SOURCE_DIR}/assets/shaders/vulkan/bin" "${ANDROID_SHADER_DIR}"
       WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
   endif()
@@ -82,7 +82,7 @@ elseif(NOT EMSCRIPTEN)
       COMMAND ${CMAKE_COMMAND} -E echo "Compiling shaders using PowerShell..."
       COMMAND
         powershell -ExecutionPolicy Bypass -File
-        "${CMAKE_SOURCE_DIR}/scripts/compile_shaders.ps1" -InputDir
+        "${CMAKE_SOURCE_DIR}/tool/compile_shaders.ps1" -InputDir
         "${SHADER_INPUT_DIR}" -CompileDir
         "${CMAKE_SOURCE_DIR}/assets/shaders/vulkan/bin" -OutputDir
         "${TARGET_SHADER_DIR}"
@@ -94,7 +94,7 @@ elseif(NOT EMSCRIPTEN)
       POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E echo "Compiling shaders using Bash..."
       COMMAND
-        "${CMAKE_SOURCE_DIR}/scripts/compile_shaders.sh" "${SHADER_INPUT_DIR}"
+        "${CMAKE_SOURCE_DIR}/tool/compile_shaders.sh" "${SHADER_INPUT_DIR}"
         "${CMAKE_SOURCE_DIR}/assets/shaders/vulkan/bin" "${TARGET_SHADER_DIR}"
       WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
   endif()

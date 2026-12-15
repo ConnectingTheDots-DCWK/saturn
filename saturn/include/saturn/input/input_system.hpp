@@ -22,7 +22,7 @@ namespace input
  *
  * - Managing GLFW window events loop.
  *
- * The input system as a whole consists of multiple componenets, ensuring clean separation of
+ * The input system as a whole consists of multiple components, ensuring clean separation of
  * concerns. Each of those components adds an abstraction layer on top of the previous one, allowing
  * for easy extensibility and maintainability.
  *

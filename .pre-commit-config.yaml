@@ -1,110 +1,111 @@
-repos:
-  # Pre-commit hooks for general code hygiene
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
-    hooks:
-      - id: trailing-whitespace
-      - id: end-of-file-fixer
-      - id: check-yaml
-      - id: check-added-large-files
+# Setup, once per clone:
+#   git lfs install --local --force
+#   pre-commit install --hook-type pre-commit --hook-type pre-push --hook-type commit-msg
+# Pre-commit stays fast; the engine build and tests run at pre-push (tool/check.sh).
+default_stages: [pre-commit]   # hooks that declare their own stages (e.g. end-of-file-fixer) also run on push; harmless
 
-  # Codespell for spellchecking commit messages
+# Third-party trees: submodules, vendored code, Android Gradle wrapper. Their bytes are owned elsewhere.
+exclude: ^(vendor/|editor/packages/fl_nodes/|testbed_android/gradle/)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0   # keep current with `pre-commit autoupdate`
+    hooks:
+      # Markdown is excluded: two trailing spaces are a hard break.
+      - id: trailing-whitespace
+        exclude: \.md$|^saturn/include/saturn/version\.h$   # Markdown hard breaks; CMake-generated version.h
+      - id: end-of-file-fixer
+        # Written by CMake configure_file from version.h.in; a fix here is undone on the next configure.
+        exclude: ^saturn/include/saturn/version\.h$
+      - id: check-yaml
+      - id: check-json
+        # JSONC (comments allowed): VS Code and TypeScript configs.
+        exclude: (^|/)\.vscode/|^docs/tsconfig\.json$
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      - id: check-added-large-files
+        args: ['--maxkb=1024']   # more than this is a decision: LFS or a download step
+
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.1
+    rev: v2.4.3
     hooks:
       - id: codespell
-        name: spellcheck commit message
-        stages: [commit-msg]
+        # Lockfiles hold no prose; SVG path data reads as misspelt words; i18n holds non-English text.
+        exclude: (^|/)(pnpm-lock\.yaml|pubspec\.lock)$|\.svg$|^docs/src/content/i18n/
+        # tese: GLSL tessellation-evaluation shader extension; Bloc: the Flutter state library.
+        args: [--ignore-words-list=tese, '--ignore-regex=\bBloc\b']
 
-  # Ruff for Python linting and formatting
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.10
-    hooks:
-      - id: ruff-check
-        files: ^scripts/
-        args: [--fix] # Automatically fix issues
-      - id: ruff-format
-        files: ^scripts/
-
-  # Prettier and ESLint for Astro + React documentation site
-  - repo: local
-    hooks:
-      - id: docs-prettier
-        name: Prettier (docs)
-        entry: bash -c "cd docs && npm run prettier --if-present -- --write ."
-        language: system
-        files: ^docs/
-      - id: docs-eslint
-        name: ESLint (docs)
-        entry: bash -c "cd docs && npm run lint --if-present -- --ext .js,.jsx,.ts,.tsx,.astro . --fix"
-        language: system
-        files: ^docs/
-        pass_filenames: false
-
-  # Clang-format and Clang-tidy for C/C++ code
+  # C/C++: check only, never rewrites. clang-format pinned to LLVM 18, the Clang the engine builds with.
   - repo: https://github.com/cpp-linter/cpp-linter-hooks
     rev: v1.1.11
     hooks:
       - id: clang-format
-        files: ^(saturn|testbed|pieces)/
-        args: [--style=file, -i]
+        files: ^(saturn|pieces|testbed|tests)/.*\.(c|cc|cpp|cxx|h|hh|hpp|hxx|inl)$
+        args: [--style=file, --version=18, --dry-run, --Werror]
 
-  # Dart and Flutter hooks
+  # CMake: check only (rules/lang-cpp.md), default cmake-format style.
+  - repo: https://github.com/cheshirekow/cmake-format-precommit
+    rev: v0.6.10
+    hooks:
+      - id: cmake-format
+        args: [--check]
+        # Flutter-generated runner projects; flutter create owns their bytes.
+        exclude: ^editor/app/(linux|windows)/
+
+  # Python tool scripts: check only.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.10
+    hooks:
+      - id: ruff-check
+        files: ^tool/.*\.py$
+        args: [--config=tool/ruff.toml]
+      - id: ruff-format
+        files: ^tool/.*\.py$
+        args: [--check, --config=tool/ruff.toml]
+
+  # Flutter editor (editor/app); fvm pins Flutter in editor/.fvmrc.
   - repo: local
     hooks:
-      - id: dart-format-app
-        name: Dart Format (editor/app)
-        entry: dart
-        args: [format, editor/app]
+      - id: editor-dart-format
+        name: dart format --set-exit-if-changed (editor/app)
+        entry: bash tool/hook.sh fvm dart format --output=none --set-exit-if-changed editor/app
         language: system
         files: ^editor/app/.*\.dart$
         pass_filenames: false
-      - id: dart-fix-app
-        name: Dart Fix (editor/app)
-        entry: dart
-        args: [fix, --apply, editor/app]
+      - id: editor-flutter-analyze
+        name: flutter analyze (editor/app)
+        entry: bash -c 'cd editor/app && exec bash ../../tool/hook.sh fvm flutter analyze --no-pub --fatal-infos'
         language: system
-        files: ^editor/app/.*\.dart$
+        files: ^editor/(app/.*\.dart|app/analysis_options\.yaml|app/pubspec\.yaml)$
         pass_filenames: false
-      - id: flutter-analyze-app
-        name: Flutter Analyze (editor/app)
-        entry: fvm flutter
-        args: [analyze, editor/app]
+
+      # ASCII punctuation in source (codexx_dtdk's code_cleanup check): em/en dashes,
+      # bullets, curly quotes, NBSP, arrows are typographic noise in code and comments.
+      - id: no-typographic-punctuation
+        name: no typographic Unicode punctuation in source
+        language: pygrep
+        entry: "(\u2014|\u2013|\u2022|\u201c|\u201d|\u2018|\u2019|\u00a0|\u2192|\u2190)"   # alternation: pygrep matches bytes
+        files: \.(c|cc|cpp|cxx|h|hh|hpp|hxx|inl|py|js|mjs|ts|tsx|dart|glsl|vert|frag|comp|wgsl)$
+        # Third-party Claude skills keep their upstream bytes.
+        exclude: ^\.claude/skills/
+
+      # Engine build and unit tests on push; skips with a message when VCPKG_ROOT is unset.
+      - id: engine-check
+        name: engine build and tests (tool/check.sh)
+        entry: bash tool/hook.sh bash tool/check.sh
         language: system
-        files: ^editor/app/.*\.dart$
+        stages: [pre-push]
+        files: ^(saturn|pieces|testbed|tests|cmake)/|^(CMakeLists\.txt|CMakePresets\.json|vcpkg\.json|vcpkg-configuration\.json)$|^tool/check\.sh$
         pass_filenames: false
-      - id: dart-format-packages
-        name: Dart Format (editor/packages)
-        entry: dart
-        args: [format, editor/packages]
-        language: system
-        files: ^editor/packages/.*\.dart$
-        pass_filenames: false
-      - id: dart-fix-packages
-        name: Dart Fix (editor/packages)
-        entry: dart
-        args: [fix, --apply, editor/packages]
-        language: system
-        files: ^editor/packages/.*\.dart$
-        pass_filenames: false
-      - id: flutter-analyze-packages
-        name: Flutter Analyze (editor/packages)
-        entry: fvm flutter
-        args: [analyze, editor/packages]
-        language: system
-        files: ^editor/packages/.*\.dart$
-        pass_filenames: false
-      - id: dart-format-tools
-        name: Dart Format (editor/tools)
-        entry: dart
-        args: [format, editor/tools]
-        language: system
-        files: ^editor/tools/.*\.dart$
-        pass_filenames: false
-      - id: dart-fix-tools
-        name: Dart Fix (editor/tools)
-        entry: dart
-        args: [fix, --apply, editor/tools]
-        language: system
-        files: ^editor/tools/.*\.dart$
-        pass_filenames: false
+
+  - repo: https://github.com/ConnectingTheDots-DCWK/ctd_harness
+    rev: v0.1.5   # keep current with `pre-commit autoupdate`
+    hooks:
+      - id: ctd-commit-msg
+      - id: ctd-branch-name
+      - id: ctd-scan-secrets   # pre-commit stage
+      - id: ctd-lint-claude-md
+      # ctd-pre-push left out: one push check (engine-check above), no tool/pre_push.json.
+      # ctd-check-changelog / ctd-check-version left out: no CHANGELOG.md, nothing released yet.

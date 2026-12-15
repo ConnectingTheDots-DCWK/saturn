@@ -104,10 +104,10 @@ VkPhysicalDevice pickVulkanPhysicalDevice(const Instance& _instance, const VkSur
     VkPhysicalDeviceProperties deviceProperties;
     vkGetPhysicalDeviceProperties(physicalDevice, &deviceProperties);
 
-    SATURN_INFO("Vulkan pysical device name: '{}'", deviceProperties.deviceName);
-    SATURN_INFO("Vulkan pysical device type: '{}'",
+    SATURN_INFO("Vulkan physical device name: '{}'", deviceProperties.deviceName);
+    SATURN_INFO("Vulkan physical device type: '{}'",
                 getDeviceTypeString(deviceProperties.deviceType));
-    SATURN_INFO("Vulkan pysical driver version: '{}'", deviceProperties.driverVersion);
+    SATURN_INFO("Vulkan physical driver version: '{}'", deviceProperties.driverVersion);
 
     if (physicalDevice == nullptr)
     {

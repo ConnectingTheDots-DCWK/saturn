@@ -189,7 +189,7 @@ class CommandLineParser
     SATURN_API void unregisterAllOptions();
 
     /**
-     * @brief Reset parser state for re-use
+     * @brief Reset parser state for reuse
      */
     SATURN_API void reset();
 
