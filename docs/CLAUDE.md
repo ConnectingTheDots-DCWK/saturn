@@ -29,17 +29,15 @@ Diagram pipeline: [MERMAID_PIPELINE.md](MERMAID_PIPELINE.md) (mandatory for diag
 - **The base path stays `/saturn/`.** GitHub Pages serves the site from that subdirectory, and every link and asset depends on it. Guard: manual.
 - **Mermaid diagrams are `.mmd` files rendered to SVG before build.** No client-side Mermaid runtime is added. Guard: manual; `package.json` has no runtime Mermaid dependency.
 - **Generated SVGs are committed with their `.mmd` source and never hand-edited.** Guard: manual.
-- **pnpm only; `pnpm-lock.yaml` is the lockfile.** Guard: manual.
+- **pnpm only; `pnpm-lock.yaml` is the lockfile.** The version is pinned by `packageManager` in `package.json`; dependency build scripts are approved under `allowBuilds` in `pnpm-workspace.yaml`. Guard: `.github/workflows/docs.yml`.
 
 ## Traps
 
-- **Diagram sync exits 0 when a render fails.** Symptom: a missing diagram under a green build. Cause: `scripts/sync_mermaid.mjs` logs the error and continues. Fix: exit non-zero on failure (not done). Guard: manual.
 - **Running `astro dev` or `astro build` directly skips diagram sync.** Symptom: stale or missing SVGs. Fix: run `pnpm run dev` or `pnpm run build`. Guard: manual.
 - **A `MermaidDiagram` name with no matching SVG renders nothing and fails no build.** Cause: the component looks up `/src/assets/mmds/<name>_<theme>.svg`. Guard: manual.
-- **pnpm 11 refuses the build.** Symptom: `ERR_PNPM_IGNORED_BUILDS`. Cause: `pnpm-workspace.yaml` uses the old build-approval keys; the sync script's `pnpm exec` then rewrites that file with placeholder values. Fix: approve esbuild, puppeteer and sharp under `allowBuilds`, then `git checkout` any rewrite before committing (not done). Guard: manual.
 
 ## Check
 
 ```sh
-cd docs && pnpm install --frozen-lockfile && pnpm run build   # fails until the trap above is fixed
+cd docs && pnpm install --frozen-lockfile && pnpm run build
 ```

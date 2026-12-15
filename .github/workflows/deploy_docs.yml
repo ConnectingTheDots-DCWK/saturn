@@ -26,8 +26,7 @@ jobs:
       - name: Install, build, and upload your site
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         with:
-          path: ./docs
-          package-manager: pnpm@latest
+          path: ./docs # pnpm version: packageManager in docs/package.json
 
   deploy:
     needs: build
@@ -39,7 +38,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: https://williamkaroldicioccio.github.io/saturn/
+      url: https://connectingthedots-dcwk.github.io/saturn/
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

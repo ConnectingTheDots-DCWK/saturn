@@ -2,6 +2,7 @@
   "name": "docs",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@11.10.0",
   "scripts": {
     "sync:mermaid": "node scripts/sync_mermaid.mjs",
     "dev": "pnpm run sync:mermaid && astro dev",

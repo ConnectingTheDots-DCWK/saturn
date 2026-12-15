@@ -45,6 +45,13 @@ updates:
     directory: /docs
     schedule: {interval: weekly, day: monday}
     open-pull-requests-limit: 5
+    # Starlight 0.38 needs Astro 6, and starlight-kbd 0.4 needs Starlight 0.38.
+    # Remove both entries when the site moves off Astro 5.
+    ignore:
+      - dependency-name: "@astrojs/starlight"
+        versions: [">=0.38.0"]
+      - dependency-name: starlight-kbd
+        versions: [">=0.4.0"]
     groups:
       npm-minor-patch:
         update-types: [minor, patch]

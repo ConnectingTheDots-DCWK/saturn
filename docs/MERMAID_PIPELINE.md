@@ -25,4 +25,4 @@ The import path is relative to the page, so its depth depends on the page folder
 ## Environment
 
 - `mmdc` drives headless Chrome through puppeteer. `puppeteer-config.json` passes `--no-sandbox`, so render only trusted `.mmd` input.
-- Rendering needs Chrome available to puppeteer. A failed render is logged and does not stop the build (see the traps in [docs CLAUDE.md](CLAUDE.md)).
+- Rendering needs Chrome available to puppeteer. A failed render is logged and fails the build.

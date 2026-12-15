@@ -55,6 +55,7 @@ mmdFiles.forEach((file) => {
           { stdio: "inherit" }
         );
       } catch (err) {
+        process.exitCode = 1;
         console.error(`❌ Failed to convert ${file} (${theme}):`, err.message);
       }
     }
@@ -72,6 +73,6 @@ actualSvgs.forEach((svgFile) => {
   }
 });
 
-console.log("✅ Mermaid sync (Dual-Theme) complete.");
-
-process.exit(0);
+if (!process.exitCode) {
+  console.log("✅ Mermaid sync (Dual-Theme) complete.");
+}
