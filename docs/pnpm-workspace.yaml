@@ -1,6 +1,4 @@
-ignoredBuiltDependencies:
-  - sharp
-
-onlyBuiltDependencies:
-  - esbuild
-  - puppeteer
+allowBuilds:
+  esbuild: true
+  puppeteer: true
+  sharp: true
