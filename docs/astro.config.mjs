@@ -15,7 +15,7 @@ import starlightScrollToTop from "starlight-scroll-to-top";
 
 import sitemap from "@astrojs/sitemap";
 
-const websiteUrl = "https://williamkaroldicioccio.github.io/saturn/";
+const websiteUrl = "https://connectingthedots-dcwk.github.io/saturn/";
 
 // https://astro.build/config
 export default defineConfig({
