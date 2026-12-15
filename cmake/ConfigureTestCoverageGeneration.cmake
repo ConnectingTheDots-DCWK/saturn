@@ -97,7 +97,7 @@ function(enable_test_coverage target)
     message(STATUS "[Coverage] Enabled gcov coverage for target: ${target}")
 
     # Clang coverage flags (gcov-compatible mode)
-  elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang")
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang" AND NOT MSVC)
     # Use gcov-compatible mode for broader tool support
     target_compile_options(${target} PRIVATE --coverage -fno-inline
                                              -fno-inline-small-functions -O0 -g)
@@ -111,7 +111,7 @@ function(enable_test_coverage target)
         "[Coverage] Enabled llvm coverage (gcov mode) for target: ${target}")
 
     # MSVC - no compile-time instrumentation, use OpenCppCoverage at runtime
-  elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
+  elseif(MSVC) # cl.exe or clang-cl: gcov-style flags do not pass link.exe
     # MSVC requires debug info for coverage tools
     target_compile_options(${target} PRIVATE /Zi /Od /DEBUG:FULL)
     target_link_options(${target} PRIVATE /DEBUG:FULL /PROFILE)
