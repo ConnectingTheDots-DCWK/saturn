@@ -34,7 +34,7 @@ importers:
         version: 5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3)
       astro-icon:
         specifier: ^1.1.5
-        version: 1.1.5
+        version: 1.1.5(debug@4.4.1)
       plantuml-encoder:
         specifier: ^1.4.0
         version: 1.4.0
@@ -54,8 +54,8 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0(@astrojs/starlight@0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3)))
       starlight-scroll-to-top:
-        specifier: ^0.1.1
-        version: 0.1.1(@astrojs/starlight@0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3)))
+        specifier: ^0.4.0
+        version: 0.4.0(@astrojs/starlight@0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3)))
       tailwindcss:
         specifier: ^4.1.18
         version: 4.1.18
@@ -1413,6 +1413,7 @@ packages:
   basic-ftp@5.0.5:
     resolution: {integrity: sha512-4Bcg1P8xhUuqcii/S0Z9wiHIrQVPMermM1any+MX5GeGD7faD3/msQUDGLol9wOcz4/jbg/WJnGqoJF6LiBdtg==}
     engines: {node: '>=10.0.0'}
+    deprecated: Security vulnerability fixed in 5.2.1, please upgrade
 
   bcp-47-match@2.0.3:
     resolution: {integrity: sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==}
@@ -3384,11 +3385,11 @@ packages:
     peerDependencies:
       '@astrojs/starlight': '>=0.32.0'
 
-  starlight-scroll-to-top@0.1.1:
-    resolution: {integrity: sha512-e/l1Tqwz2U5wyoKPTE46RajLwFaKbS5FZcxvK1GnnbIq6VYixjBISVTcivPvuq5FyzFfYMcbf97e7WWgyrvr0g==}
+  starlight-scroll-to-top@0.4.0:
+    resolution: {integrity: sha512-lxsW5Sv+oKCI8CYZQ6Ue957cExiHMozK73LmmbsvpBKWryW+AKU4OXmX/1bTQNx+mVLZcpm2qTwKa1KX5VdEaQ==}
     engines: {node: ^18.17.1 || ^20.3.0 || >=21.0.0}
     peerDependencies:
-      '@astrojs/starlight': '>=0.34'
+      '@astrojs/starlight': '>=0.35'
 
   stream-replace-string@2.0.0:
     resolution: {integrity: sha512-TlnjJ1C0QrmxRNrON00JvaFFlNh5TTG00APw23j74ET7gkQpTASi6/L2fuiav8pzK715HXtUeClpBTw2NPSn6w==}
@@ -3521,6 +3522,7 @@ packages:
   tsconfck@3.1.6:
     resolution: {integrity: sha512-ks6Vjr/jEw0P1gmOVwutM3B7fWxoWBL2KRDb1JfqGVawBmO5UsvmWOQFGHBPl5yxYz4eERr19E6L7NMv+Fej4w==}
     engines: {node: ^18 || >=20}
+    deprecated: unmaintained
     hasBin: true
     peerDependencies:
       typescript: ^5.0.0
@@ -4355,12 +4357,12 @@ snapshots:
     dependencies:
       tailwindcss: 3.4.19
 
-  '@iconify/tools@4.1.2':
+  '@iconify/tools@4.1.2(debug@4.4.1)':
     dependencies:
       '@iconify/types': 2.0.0
       '@iconify/utils': 2.3.0
       '@types/tar': 6.1.13
-      axios: 1.10.0
+      axios: 1.10.0(debug@4.4.1)
       cheerio: 1.0.0
       domhandler: 5.0.3
       extract-zip: 2.0.1
@@ -5228,9 +5230,9 @@ snapshots:
       astro: 5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3)
       rehype-expressive-code: 0.41.3
 
-  astro-icon@1.1.5:
+  astro-icon@1.1.5(debug@4.4.1):
     dependencies:
-      '@iconify/tools': 4.1.2
+      '@iconify/tools': 4.1.2(debug@4.4.1)
       '@iconify/types': 2.0.0
       '@iconify/utils': 2.3.0
     transitivePeerDependencies:
@@ -5341,9 +5343,9 @@ snapshots:
 
   atomic-sleep@1.0.0: {}
 
-  axios@1.10.0:
+  axios@1.10.0(debug@4.4.1):
     dependencies:
-      follow-redirects: 1.15.9
+      follow-redirects: 1.15.9(debug@4.4.1)
       form-data: 4.0.4
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
@@ -6144,7 +6146,9 @@ snapshots:
 
   flattie@1.1.1: {}
 
-  follow-redirects@1.15.9: {}
+  follow-redirects@1.15.9(debug@4.4.1):
+    optionalDependencies:
+      debug: 4.4.1
 
   fontace@0.3.0:
     dependencies:
@@ -7965,7 +7969,7 @@ snapshots:
     dependencies:
       '@astrojs/starlight': 0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3))
 
-  starlight-scroll-to-top@0.1.1(@astrojs/starlight@0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3))):
+  starlight-scroll-to-top@0.4.0(@astrojs/starlight@0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3))):
     dependencies:
       '@astrojs/starlight': 0.35.1(astro@5.11.2(@types/node@24.0.15)(jiti@1.21.7)(lightningcss@1.30.2)(rollup@4.45.1)(typescript@5.8.3))
 
