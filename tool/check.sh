@@ -30,6 +30,12 @@ for tool in cmake ninja ctest glslc; do
 done
 
 cmake --preset "$preset"
+# configure_for_build_type must reach the engine; tests stay green without it.
+python3 - "out/build/${preset#linux-}/compile_commands.json" <<'EOF' || die "engine compiles without -Wall: cmake/ConfigureForBuildType.cmake did not apply."
+import json, sys
+cmds = [e["command"] for e in json.load(open(sys.argv[1])) if "/saturn/src/" in e["file"]]
+sys.exit(0 if cmds and all("-Wall" in c.split() for c in cmds) else 1)
+EOF
 cmake --build --preset "$preset"
 # Preset binaryDir is out/build/<preset without the 'linux-' prefix>.
 ctest --test-dir "out/build/${preset#linux-}" --output-on-failure
