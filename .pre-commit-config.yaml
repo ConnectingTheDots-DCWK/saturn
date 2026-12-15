@@ -81,6 +81,16 @@ repos:
         files: ^editor/(app/.*\.dart|app/analysis_options\.yaml|app/pubspec\.yaml)$
         pass_filenames: false
 
+      # ASCII punctuation in source (codexx_dtdk's code_cleanup check): em/en dashes,
+      # bullets, curly quotes, NBSP, arrows are typographic noise in code and comments.
+      - id: no-typographic-punctuation
+        name: no typographic Unicode punctuation in source
+        language: pygrep
+        entry: "(\u2014|\u2013|\u2022|\u201c|\u201d|\u2018|\u2019|\u00a0|\u2192|\u2190)"   # alternation: pygrep matches bytes
+        files: \.(c|cc|cpp|cxx|h|hh|hpp|hxx|inl|py|js|mjs|ts|tsx|dart|glsl|vert|frag|comp|wgsl)$
+        # Third-party Claude skills keep their upstream bytes.
+        exclude: ^\.claude/skills/
+
       # Engine build and unit tests on push; skips with a message when VCPKG_ROOT is unset.
       - id: engine-check
         name: engine build and tests (tool/check.sh)
