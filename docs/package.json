@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.35.1",
-    "@mermaid-js/mermaid-cli": "^11.12.0",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
     "@tailwindcss/vite": "^4.1.18",
     "@types/node": "^24.0.15",
     "@types/react-modal": "^3.16.3",
