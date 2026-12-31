@@ -2,6 +2,13 @@
 
 #include <pieces/containers/bitset.hpp>
 
+#if defined(__clang__) && __has_include(<sanitizer/allocator_interface.h>)
+#if __has_feature(address_sanitizer)
+#include <sanitizer/allocator_interface.h>
+#define PIECES_TEST_ASAN
+#endif
+#endif
+
 using namespace pieces;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -15,6 +22,43 @@ TEST(BitSetTest, ConstructorAndSize)
     EXPECT_TRUE(bs.none());
     EXPECT_FALSE(bs.any());
 }
+
+TEST(BitSetTest, CopyAcrossWordBoundary)
+{
+    BitSet bits(65);
+    bits.setBit(63);
+    bits.setBit(64);
+
+    BitSet copy(bits);
+    BitSet assigned(1);
+    assigned = bits;
+    bits.clearAll();
+
+    EXPECT_TRUE(bits.none());
+    EXPECT_TRUE(copy.testBit(63));
+    EXPECT_TRUE(copy.testBit(64));
+    EXPECT_EQ(assigned, copy);
+}
+
+#ifdef PIECES_TEST_ASAN
+// wordCount() reports logical size even when the allocator reserves too much.
+TEST(BitSetTest, AllocatesOnlyRequiredWords)
+{
+    BitSet bits(65);
+    BitSet copy(bits);
+    BitSet assigned(64);
+    EXPECT_EQ(__sanitizer_get_allocated_size(assigned.data()), sizeof(BitSet::Word));
+
+    assigned = bits;
+    for (const auto* value : {&bits, &copy, &assigned})
+        EXPECT_EQ(__sanitizer_get_allocated_size(value->data()), 2 * sizeof(BitSet::Word));
+
+    BitSet moved(std::move(bits));
+    assigned = bits;
+    EXPECT_EQ(assigned.wordCount(), 0);
+    EXPECT_EQ(__sanitizer_get_allocated_size(assigned.data()), sizeof(BitSet::Word));
+}
+#endif
 
 TEST(BitSetTest, SetAndTestBit)
 {

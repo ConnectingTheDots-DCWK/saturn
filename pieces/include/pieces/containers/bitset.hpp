@@ -46,15 +46,13 @@ class BitSet final
     inline explicit BitSet(size_t _size)
         : m_size(_size),
           m_wordCount((_size + BITS_PER_WORD - 1) / BITS_PER_WORD),
-          m_allocator(m_wordCount * sizeof(Word))
+          m_allocator(m_wordCount)
     {
         if (_size == 0) throw std::invalid_argument("Size must be greater than zero.");
     }
 
     inline BitSet(const BitSet& _other)
-        : m_size(_other.m_size),
-          m_wordCount(_other.m_wordCount),
-          m_allocator(_other.m_wordCount * sizeof(Word))
+        : m_size(_other.m_size), m_wordCount(_other.m_wordCount), m_allocator(m_wordCount)
     {
         if (m_wordCount > 0)
         {
@@ -72,13 +70,13 @@ class BitSet final
 
         if (m_wordCount > 0)
         {
-            m_allocator = ContiguousAllocatorBase<Word>(m_wordCount * sizeof(Word));
+            m_allocator = ContiguousAllocatorBase<Word>(m_wordCount);
             std::memcpy(m_allocator.getBuffer(), _other.m_allocator.getBuffer(),
                         m_wordCount * sizeof(Word));
         }
         else
         {
-            m_allocator = ContiguousAllocatorBase<Word>(sizeof(Word));
+            m_allocator = ContiguousAllocatorBase<Word>(1);
         }
 
         return *this;
